@@ -25,6 +25,16 @@
   <a href="https://lyw3074.github.io/insetlab/"><img src="https://img.shields.io/badge/live%20demo-open%20in%20browser-D23C2E?style=flat-square" alt="Live demo"></a>
 </p>
 
+## Demo video
+
+45-second walkthrough (Chinese narration with captions): import a comparison set, frame three regions, switch resolutions, batch-export a ZIP.
+
+
+
+https://github.com/user-attachments/assets/2146c6e3-2e69-4cf8-ada3-b99a44f66a40
+
+
+
 ---
 
 ## Why InsetLab
