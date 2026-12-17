@@ -230,6 +230,8 @@ $env:PW_CHANNEL = "chrome"; npm test
 - 导出弹窗的焦点循环、Esc 关闭与焦点恢复；
 - 中英文切换：界面文案翻译、编辑内容保留、`localStorage` 持久化、`?lang=` 覆盖、英文单张 PNG 与英文命名的批量 ZIP 导出。
 
+`tests/fixtures/` 提供两张程序化示例标板 PNG 供手工测试使用：`测试标板_标准_1200x800.png`（1200 × 800）与 `测试标板_高清_2400x1600.png`（2400 × 1600）。
+
 更多手工检查项与贡献规范见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ---

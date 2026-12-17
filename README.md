@@ -230,6 +230,8 @@ The smoke suite in `tests/insetlab.spec.js` covers:
 - export dialog focus trap, Escape handling and focus restore,
 - language switching: translated UI, edits preserved, `localStorage` persistence, `?lang=` override, English single PNG and English-named batch ZIP.
 
+Two procedural demo-plate PNGs for manual checks live in `tests/fixtures/`: `测试标板_标准_1200x800.png` (1200 × 800) and `测试标板_高清_2400x1600.png` (2400 × 1600).
+
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for manual checks and contribution guidelines.
 
 ---
