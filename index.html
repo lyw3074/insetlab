@@ -1953,7 +1953,7 @@ const state = {
   minRoi: 24,
   defaultBoxSide: 96,
   newColor: '#D9382C',
-  newStroke: 6,
+  newStroke: 4,
   newZoom: 3,
   rightTab: 'roi',
   viewMode: 'fit',
@@ -2276,7 +2276,7 @@ function computeAutoDefaults(w, h) {
     mainGap: clamp(Math.round(md * 0.018), 8, 120),
     labelSize: clamp(Math.round(md * 0.018), 12, 64),
     labelStyle: 'upper',
-    stroke: clamp(Math.round(md * 0.005), 2, 48),
+    stroke: 4,
     layout: 'bottom',
     bg: 'white'
   };
@@ -2769,17 +2769,17 @@ function loadSample() {
     isSample: true, objectUrl: null, thumb: makeThumb(c, 1200, 800)
   };
   createGroupFromMembers([member]);
-  resetForImage({ margin: 14, panelGap: 10, mainGap: 18, labelSize: 18, labelStyle: 'upper', stroke: 6 });
+  resetForImage({ margin: 14, panelGap: 10, mainGap: 18, labelSize: 18, labelStyle: 'upper', stroke: 4 });
   state.minRoi = 24;
   state.defaultBoxSide = 96;
   const fillZoom = Math.floor(((1200 - 2 * 10) / (3 * 96)) * 100) / 100; // 4.09
   const coords = [[382, 286], [606, 148], [986, 166]];
   state.boxes = coords.map(([x, y]) => ({
-    id: 'r' + (state.nextId++), x, y, w: 96, h: 72, color: '#D9382C', stroke: 6, zoom: fillZoom
+    id: 'r' + (state.nextId++), x, y, w: 96, h: 72, color: '#D9382C', stroke: 4, zoom: fillZoom
   }));
   state.selectedId = state.boxes[0].id;
   state.newColor = '#D9382C';
-  state.newStroke = 6;
+  state.newStroke = 4;
   state.newZoom = fillZoom;
   state.export.filename = defaultSingleName(member);
   state.export.batchName = makeBatchName();

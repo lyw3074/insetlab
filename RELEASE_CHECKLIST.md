@@ -1,8 +1,8 @@
-# Release checklist — InsetLab v1.1.0
+# Release checklist — InsetLab v1.1.1
 
 This repository was prepared locally in `E:/projects/insetlab` (outside the thesis repository, so no paper images or `.workbuddy/` files are included). The remaining steps require your GitHub account.
 
-`v1.1.0` adds the Simplified Chinese / English interface switch on top of the initial `v1.0.0` release.
+`v1.1.0` adds the Simplified Chinese / English interface switch; `v1.1.1` sets the default box stroke width to a fixed 4 px.
 
 ## Already done locally
 
@@ -19,7 +19,7 @@ This repository was prepared locally in `E:/projects/insetlab` (outside the thes
 - [x] Playwright smoke tests (7 tests) passing locally, including language switching and English exports.
 - [x] GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - [x] `package-lock.json` generated for reproducible `npm ci`.
-- [x] Git repository initialized with `main`, initial `v1.0.0` commit/tag, and the `v1.1.0` feature commit/tag.
+- [x] Git repository initialized with `main`, initial `v1.0.0` commit/tag, the `v1.1.0` feature commit/tag, and the `v1.1.1` stroke-default fix commit/tag.
 
 ## 1. Create the GitHub repository
 
@@ -36,14 +36,14 @@ Create an empty public repository named **`insetlab`** (no README, no `.gitignor
 cd E:/projects/insetlab
 git remote add origin git@github.com:<your-username>/insetlab.git
 git push -u origin main
-git push origin v1.0.0 v1.1.0
+git push origin v1.0.0 v1.1.0 v1.1.1
 ```
 
-If `v1.0.0` was already pushed earlier, just push the new commit and tag:
+If `v1.0.0` / `v1.1.0` were already pushed earlier, just push the new commit and tag:
 
 ```bash
 git push origin main
-git push origin v1.1.0
+git push origin v1.1.1
 ```
 
 If you use HTTPS instead of SSH, use `https://github.com/<your-username>/insetlab.git`.
@@ -82,10 +82,10 @@ git push
 ## 5. Publish the release
 
 1. Open **Releases → Draft a new release**.
-2. Choose tag **`v1.1.0`** (already created locally and pushed in step 2).
-3. Title: `InsetLab v1.1.0`.
-4. Copy the `1.1.0` section from `CHANGELOG.md` into the release notes.
-5. Publish the release. (Keep the existing `v1.0.0` release if you already published it.)
+2. Choose tag **`v1.1.1`** (already created locally and pushed in step 2).
+3. Title: `InsetLab v1.1.1`.
+4. Copy the `1.1.1` section from `CHANGELOG.md` into the release notes.
+5. Publish the release. (Keep the existing `v1.0.0` / `v1.1.0` releases if you already published them.)
 
 ## 6. Optional follow-ups
 

@@ -1,6 +1,6 @@
 {
   "name": "insetlab",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Zero-dependency browser tool for publication-ready zoomed inset figures, with shared layouts for comparison sets and DPI-tagged PNG/JPG/ZIP export.",
   "license": "MIT",

@@ -64,6 +64,7 @@ test('demo plate loads and exports a single 300 DPI PNG', async ({ page }) => {
   await expect(page.locator('#exportBtnLabel')).toHaveText('导出图像');
   await expect(page.locator('#statusOut')).toHaveText('1228 × 1174 px');
   await expect(page.locator('#syncBadge')).toBeHidden();
+  await expect(page.locator('#strokeNum')).toHaveValue('4');
 
   await page.click('#exportBtn');
   await expect(page.locator('#exportModal')).toBeVisible();
@@ -102,6 +103,7 @@ test('click-to-add, style edits, undo and delete work', async ({ page }) => {
   await expect(page.locator('#propTitle')).toHaveText('局部放大 04');
   await expect(page.locator('#inpW')).toHaveValue('96');
   await expect(page.locator('#inpH')).toHaveValue('96');
+  await expect(page.locator('#strokeNum')).toHaveValue('4');
   await expect(page.locator('#statusOut')).toHaveText('1629 × 1272 px');
 
   await page.click('.swatch[data-color="#1F6FEB"]');
@@ -170,6 +172,7 @@ test('comparison set shares one layout, maps resolution and exports a ZIP', asyn
   await expect(page.locator('#inpY')).toHaveValue('110');
   await expect(page.locator('#inpW')).toHaveValue('80');
   await expect(page.locator('#inpH')).toHaveValue('80');
+  await expect(page.locator('#strokeNum')).toHaveValue('4');
 
   // Switch to beta (600×375 = 0.75× of alpha): the same box is mapped proportionally.
   await page.click('.group-item[data-idx="1"]');
@@ -180,6 +183,7 @@ test('comparison set shares one layout, maps resolution and exports a ZIP', asyn
   await expect(page.locator('#inpY')).toHaveValue('83');
   await expect(page.locator('#inpW')).toHaveValue('60');
   await expect(page.locator('#inpH')).toHaveValue('60');
+  await expect(page.locator('#strokeNum')).toHaveValue('3');
 
   // Batch export: transparent PNG, 600 DPI, packed as ZIP.
   await page.click('#exportBtn');

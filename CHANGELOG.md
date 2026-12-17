@@ -5,6 +5,12 @@ All notable changes to InsetLab are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-17
+
+### Changed
+
+- **Default box stroke width is now a fixed 4 px** for the demo plate and for newly created regions on an image (previously the demo plate used 6 px and new regions scaled with image size, e.g. 8 px on a 2400 × 1600 image). Existing regions in a comparison set still map stroke width proportionally across member resolutions.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added
