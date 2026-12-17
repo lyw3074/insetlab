@@ -5,7 +5,7 @@
 ## Repository contents (verified)
 
 - [x] Clean, standalone repository with `index.html` (single-file tool) and enhanced page metadata (description, favicon, theme color, Open Graph title/description).
-- [x] `LICENSE` (MIT, "InsetLab Contributors"), `.gitignore`, `.gitattributes`, `CHANGELOG.md`.
+- [x] `LICENSE` (MIT, "lyw3074"), `.gitignore`, `.gitattributes`, `CHANGELOG.md`.
 - [x] Bilingual documentation: `README.md` (English) and `README.zh-CN.md` (简体中文), including the interface-language section.
 - [x] `CONTRIBUTING.md`, issue templates, and this release checklist.
 - [x] Bilingual interface (`中 / EN` switch, `localStorage` persistence, `?lang=en` / `?lang=zh` override, language-aware demo plate and default export names).
@@ -85,6 +85,6 @@ Check that the CI workflow finishes green in the **Actions** tab.
 
 ## Notes
 
-- **License holder:** `LICENSE` currently reads `Copyright (c) 2026 InsetLab Contributors`. If you prefer your name or handle, edit `LICENSE` in a separate commit.
+- **License holder:** `LICENSE` reads `Copyright (c) 2026 lyw3074`.
 - **No paper images included:** keep screenshots, issues and test fixtures limited to the built-in procedural demo plate or synthetic images.
 - **Dependency hygiene:** the runtime has zero dependencies; `@playwright/test` is the only development dependency and must stay in `devDependencies`.

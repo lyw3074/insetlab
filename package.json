@@ -4,7 +4,7 @@
   "private": true,
   "description": "Zero-dependency browser tool for publication-ready zoomed inset figures, with shared layouts for comparison sets and DPI-tagged PNG/JPG/ZIP export.",
   "license": "MIT",
-  "author": "InsetLab Contributors",
+  "author": "lyw3074",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed"

@@ -257,6 +257,6 @@ $env:PW_CHANNEL = "chrome"; npm test
 
 ## 开源协议
 
-[MIT](LICENSE) © 2026 InsetLab Contributors。
+[MIT](LICENSE) © 2026 lyw3074。
 
 内置示例标板由浏览器程序化生成，不包含第三方图片；README 截图仅使用示例标板与合成演示图。

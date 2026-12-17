@@ -257,6 +257,6 @@ Contributions are welcome — bug reports, documentation fixes, tests and focuse
 
 ## License
 
-[MIT](LICENSE) © 2026 InsetLab Contributors.
+[MIT](LICENSE) © 2026 lyw3074.
 
 The built-in demo plate is generated procedurally in the browser and contains no third-party images. The README screenshots use the demo plate and synthetic demo images only.
