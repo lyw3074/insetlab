@@ -21,6 +21,10 @@
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
 
+<p align="center">
+  <a href="https://lyw3074.github.io/insetlab/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-%E6%B5%8F%E8%A7%88%E5%99%A8%E7%9B%B4%E6%8E%A5%E6%89%93%E5%BC%80-D23C2E?style=flat-square" alt="在线体验"></a>
+</p>
+
 ---
 
 ## 为什么做 InsetLab
@@ -95,14 +99,15 @@
 
 ## 快速开始
 
-1. 下载或克隆本仓库。
-2. 用较新版本的 **Chrome / Edge** 打开 **`index.html`**（直接双击即可）。
-3. 页面默认展示程序化示例标板。点击右上角 **“导入图片”** 载入自己的图片，或直接在示例上体验。顶栏最右侧的 **中 / EN** 可随时切换界面语言。
+1. **在线体验：** 直接打开[在线 Demo](https://lyw3074.github.io/insetlab/)（所有处理都在浏览器本地完成）。
+2. 或下载 / 克隆本仓库，用较新版本的 **Chrome / Edge** 打开 **`index.html`**（直接双击即可）。
+
+页面默认展示程序化示例标板。点击右上角 **“导入图片”** 载入自己的图片，或直接在示例上体验。顶栏最右侧的 **中 / EN** 可随时切换界面语言。
 
 运行时不需要构建、不需要服务器、不需要安装依赖，也不需要联网。
 
 ```bash
-git clone https://github.com/<your-username>/insetlab.git
+git clone https://github.com/lyw3074/insetlab.git
 cd insetlab
 # 用浏览器打开 index.html
 ```
@@ -183,7 +188,7 @@ cd insetlab
 
 1. 将仓库推送到 GitHub（具体步骤见 [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)）。
 2. 打开仓库 **Settings → Pages**，Source 选择 **Deploy from a branch**，分支 `main`，目录 `/ (root)`，保存。
-3. 稍等片刻即可通过 `https://<你的GitHub用户名>.github.io/insetlab/` 访问。
+3. 稍等片刻即可通过 `https://lyw3074.github.io/insetlab/` 访问。
 4. 将该地址填入仓库右侧 **Website**，并补充到本 README 顶部。
 
 无需额外的部署工作流；`.github/workflows/ci.yml` 仅用于运行冒烟测试。

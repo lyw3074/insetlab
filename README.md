@@ -21,6 +21,10 @@
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <a href="https://lyw3074.github.io/insetlab/"><img src="https://img.shields.io/badge/live%20demo-open%20in%20browser-D23C2E?style=flat-square" alt="Live demo"></a>
+</p>
+
 ---
 
 ## Why InsetLab
@@ -95,14 +99,15 @@ Papers and theses often need a main figure with highlighted regions plus magnifi
 
 ## Quick start
 
-1. Download or clone this repository.
-2. Open **`index.html`** in a recent Chrome or Edge — double-clicking the file is enough.
-3. InsetLab opens with a procedural demo plate. Click **Import** (导入图片) to load your own image(s), or keep playing with the demo. Use the **中 / EN** switch at the far right of the top bar to change the interface language.
+1. **Try it in your browser:** open the [live demo](https://lyw3074.github.io/insetlab/) — no installation needed (processed entirely in your browser).
+2. Or download or clone this repository and open **`index.html`** in a recent Chrome or Edge — double-clicking the file is enough.
+
+InsetLab opens with a procedural demo plate. Click **Import** (导入图片) to load your own image(s), or keep playing with the demo. Use the **中 / EN** switch at the far right of the top bar to change the interface language.
 
 No build step, no server, no package installation, and no internet connection are required at runtime.
 
 ```bash
-git clone https://github.com/<your-username>/insetlab.git
+git clone https://github.com/lyw3074/insetlab.git
 cd insetlab
 # open index.html in your browser
 ```
@@ -183,7 +188,7 @@ The repository is a static site with `index.html` at the root:
 
 1. Push the repository to GitHub (see [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)).
 2. In **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
-3. Your demo will be available at `https://<your-username>.github.io/insetlab/`.
+3. Your demo will be available at `https://lyw3074.github.io/insetlab/`.
 4. Add that URL to the repository **Website** field and to the top of this README.
 
 No GitHub Actions deployment step is required; the workflow in `.github/workflows/ci.yml` only runs the smoke tests.

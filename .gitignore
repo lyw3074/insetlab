@@ -16,3 +16,7 @@ Thumbs.db
 # Local scratch files
 *.tmp
 *.bak
+.demo-work/
+
+# Local test exports (use the built-in procedural demo plate instead)
+/测试标板_*.png
