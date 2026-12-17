@@ -25,6 +25,12 @@
   <a href="https://lyw3074.github.io/insetlab/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-%E6%B5%8F%E8%A7%88%E5%99%A8%E7%9B%B4%E6%8E%A5%E6%89%93%E5%BC%80-D23C2E?style=flat-square" alt="在线体验"></a>
 </p>
 
+## 演示视频
+
+45 秒演示（中文旁白 + 字幕）：导入同组图片、框选三处细节、切换不同分辨率、批量导出 ZIP。
+
+https://github.com/user-attachments/assets/2146c6e3-2e69-4cf8-ada3-b99a44f66a40
+
 ---
 
 ## 为什么做 InsetLab
