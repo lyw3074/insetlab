@@ -5,6 +5,21 @@ All notable changes to InsetLab are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-17
+
+### Added
+
+- **Bilingual interface (简体中文 / English)**: a compact `中 / EN` switch at the right end of the top bar translates every static label, tooltip, ARIA label, toast, inspector summary, error message and export-dialog string. The preference is stored in `localStorage` (`insetlab.lang`); `?lang=en` / `?lang=zh` in the URL overrides it for a visit.
+- Language-aware defaults: the procedural demo plate subtitle, sample name, colour swatch names and untouched export filenames follow the active language (`Demo Plate_inset`, `alpha_and_2_more_inset.zip` in English; `示例标板_局部放大`, `alpha_等3张_局部放大.zip` in Chinese). Custom filenames and all edits, regions, layout and undo history are preserved when switching.
+- English README screenshots (`docs/screenshot-main-en.png`, `docs/screenshot-group-en.png`, `docs/screenshot-export-en.png`).
+- Two Playwright tests covering language switching, edit preservation, `localStorage` persistence, `?lang=` override and English single/batch export naming.
+
+### Changed
+
+- Top bar tightens spacing below 1080 px so the language switch fits beside Undo/Redo, Import and Batch Export without overlapping the document chip.
+- Inspector title and centre readout truncate with an ellipsis when space is tight.
+- Documentation (README, README.zh-CN, CONTRIBUTING, release checklist) updated for the bilingual interface and v1.1.0.
+
 ## [1.0.0] - 2026-12-17
 
 First public release.

@@ -43,7 +43,8 @@ $env:PW_CHANNEL = "chrome"; npm test
 4. Import a single image and a comparison set (multi-select, drag & drop or paste).
 5. Edit one image in a comparison set, switch members and confirm the shared layout maps proportionally.
 6. Export a single PNG, a single JPG, and a batch ZIP (PNG + JPG, 1× and 2×, transparent background).
-7. Confirm no console errors and that the page still works offline.
+7. Switch the interface language with **中 / EN**, reload to confirm persistence, and check that the export dialog, toasts and dynamic summaries are translated.
+8. Confirm no console errors and that the page still works offline.
 
 ## Code layout
 
@@ -51,6 +52,7 @@ Everything lives in `index.html`:
 
 - CSS design tokens and UI styles in `<style>`.
 - A small set of DOM-rendered controls plus a Canvas 2D composite renderer in `<script>`.
+- Interface strings live in the `I18N` dictionary (`zh` and `en` packs) near the top of the script. Static markup uses `data-i18n`, `data-i18n-title`, `data-i18n-aria` and `data-i18n-placeholder` attributes; generated copy calls `t(key, vars)`. Keep both packs in sync and never hard-code user-facing text outside `I18N`.
 - Comparison-set configuration is stored in a reference coordinate space (first image of the group) and mapped per member resolution; history snapshots are stored in reference coordinates so undo/redo survives member switching.
 - Export helpers: PNG `pHYs` injection, JPEG JFIF density patching, and a store-mode ZIP writer.
 

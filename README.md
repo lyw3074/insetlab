@@ -32,15 +32,16 @@ Papers and theses often need a main figure with highlighted regions plus magnifi
 - **One HTML file, zero runtime dependencies** — open `index.html` in Chrome or Edge and work offline.
 - **Live composite preview** — coloured boxes on the main image and the magnified panels are rendered exactly as they will be exported.
 - **Comparison sets** — import several images as one group, tune boxes and layout once, and apply the same configuration to every member. Different resolutions are mapped proportionally.
+- **Bilingual interface** — switch between 简体中文 and English from the top bar; the choice is remembered, and `?lang=en` / `?lang=zh` overrides it for a visit.
 - **Batch ZIP export** — compose every member at its own resolution and download a ready-to-use archive.
 - **Publication-oriented output** — lossless PNG or high-quality JPG, optional transparent background, 1×–4× output scale, and 150/300/600 DPI metadata written into the files.
 - **Private by design** — images are processed in the browser; nothing is uploaded, and the page makes no network requests.
 
 <p align="center">
-  <img src="docs/screenshot-main.png" alt="InsetLab editor with the built-in procedural resolution test plate" width="100%">
+  <img src="docs/screenshot-main-en.png" alt="InsetLab editor in English with the built-in procedural resolution test plate" width="100%">
 </p>
 
-<p align="center"><sub>The built-in procedural demo plate (1200 × 800) — generated in the browser, no bundled third-party images.</sub></p>
+<p align="center"><sub>The built-in procedural demo plate (1200 × 800) in the English interface — generated in the browser, no bundled third-party images.</sub></p>
 
 ---
 
@@ -67,15 +68,15 @@ Papers and theses often need a main figure with highlighted regions plus magnifi
 - Batch export composes every member using its own pixels and packs the results into a ZIP archive.
 
 <p align="center">
-  <img src="docs/screenshot-group.png" alt="Comparison set with three synthetic demo images sharing one layout; the middle image has a different resolution and is mapped proportionally" width="100%">
+  <img src="docs/screenshot-group-en.png" alt="Comparison set with three synthetic demo images sharing one layout; the middle image has a different resolution and is mapped proportionally" width="100%">
 </p>
 
-<p align="center"><sub>Comparison set demo (synthetic images, not real data). One layout, three images; the 1400 × 788 member is mapped at 0.88×.</sub></p>
+<p align="center"><sub>Comparison set demo in the English interface (synthetic images, not real data). One layout, three images; the 1400 × 788 member is mapped at 0.88×.</sub></p>
 
 ### Export
 
 <p align="center">
-  <img src="docs/screenshot-export.png" alt="Batch export dialog with scope, filename, output scale, format, DPI and background options" width="100%">
+  <img src="docs/screenshot-export-en.png" alt="Batch export dialog with scope, filename, output scale, format, DPI and background options" width="100%">
 </p>
 
 | Option | Details |
@@ -84,8 +85,8 @@ Papers and theses often need a main figure with highlighted regions plus magnifi
 | Format | PNG (lossless, optional transparency) or JPG (quality 95, white background) |
 | Output scale | 1×, 2×, 3×, 4× |
 | DPI metadata | 150, 300, 600 DPI — written as PNG `pHYs` or JPEG JFIF density fields |
-| Batch naming | ZIP contains `<original-name>_局部放大.<ext>`; duplicate names receive `_2`, `_3`, … |
-| ZIP name | Defaults to `<first-image>_等N张_局部放大.zip`; editable |
+| Batch naming | ZIP contains `<original-name>_inset.<ext>` in English (`<original-name>_局部放大.<ext>` in Chinese); duplicate names receive `_2`, `_3`, … |
+| ZIP name | Defaults to `<first-image>_and_<N-1>_more_inset.zip` in English (`<first-image>_等N张_局部放大.zip` in Chinese); editable |
 | Safety guard | Blocks exports over 12,000 px on a side or 64 MP per image; batch exports over ~220 MP total are blocked |
 
 > **Note on DPI and scaling:** DPI is stored as file metadata. 1× export uses the source pixel dimensions directly; 2×–4× resamples the whole composite and does not create new source detail. Magnified panels are crops of the original pixels at the chosen magnification.
@@ -96,7 +97,7 @@ Papers and theses often need a main figure with highlighted regions plus magnifi
 
 1. Download or clone this repository.
 2. Open **`index.html`** in a recent Chrome or Edge — double-clicking the file is enough.
-3. InsetLab opens with a procedural demo plate. Click **Import images** (导入图片) to load your own image(s), or keep playing with the demo.
+3. InsetLab opens with a procedural demo plate. Click **Import** (导入图片) to load your own image(s), or keep playing with the demo. Use the **中 / EN** switch at the far right of the top bar to change the interface language.
 
 No build step, no server, no package installation, and no internet connection are required at runtime.
 
@@ -112,20 +113,27 @@ cd insetlab
 
 ### Single image
 
-1. Click **导入图片** to choose an image.
+1. Click **Import** (导入图片) to choose an image.
 2. Click an empty spot on the main image to place a default box, or drag to draw one.
 3. Adjust position, size, colour, line width and magnification in the right panel.
-4. Use **版面与输出** to choose bottom/right layout, margins, labels and background.
-5. Click **导出图像**, choose format, scale, DPI and background, then export.
+4. Use **Layout & Output** (版面与输出) to choose bottom/right layout, margins, labels and background.
+5. Click **Export** (导出图像), choose format, scale, DPI and background, then export.
 
 ### Comparison set
 
-1. Click **导入图片** and select several images at once, or import one image first and use the **+** button in the left **同组图片** panel to append more.
+1. Click **Import** (导入图片) and select several images at once, or import one image first and use the **+** button in the left **Image Set** (同组图片) panel to append more.
 2. Tune boxes and layout on any member — the configuration is shared immediately.
-3. Click another member to verify the mapped boxes and panels. Members with a different resolution show a `映射 0.88×` note in the list.
-4. Click **批量导出**, keep **同组全部 N 张（ZIP）**, adjust export options, and download the archive.
+3. Click another member to verify the mapped boxes and panels. Members with a different resolution show a `mapped 0.88×` (映射 0.88×) note in the list.
+4. Click **Batch Export** (批量导出), keep **All N in set (ZIP)** (同组全部 N 张（ZIP）), adjust export options, and download the archive.
 
 > Tip: if you start from the demo plate and add real images via **+**, the demo plate is replaced by your images instead of being kept in the group.
+
+### Interface language
+
+- The interface starts in Simplified Chinese. Click **EN** at the far right of the top bar to switch to English, or **中** to switch back.
+- The choice is stored in `localStorage` (`insetlab.lang`) and restored on the next visit. Add `?lang=en` or `?lang=zh` to the URL to override it for a visit without changing the saved preference.
+- Switching language translates the static UI, tooltips, toasts, inspector summaries and the export dialog. It does **not** reset your regions, styles, layout, history or images.
+- The demo plate subtitle, sample name, swatch names and untouched default export filenames follow the active language (`Demo Plate_inset`, `alpha_and_2_more_inset` in English; `示例标板_局部放大`, `alpha_等3张_局部放大` in Chinese). Custom filenames you typed are kept as-is.
 
 ### Keyboard shortcuts
 
@@ -160,8 +168,8 @@ While a number input is focused, `Ctrl+Z` applies to the text field itself. Blur
 ## Browser support and limitations
 
 - **Recommended:** recent desktop Chrome or Edge. The layout is designed for desktop widths from 1024 px upward and was verified at 1440×900, 1366×768, 1280×720 and 1024×768.
-- Firefox and Safari are not officially tested. Mobile/touch-first layouts are out of scope for v1.0.0.
-- The interface is currently in Simplified Chinese; the READMEs are bilingual.
+- Firefox and Safari are not officially tested. Mobile/touch-first layouts are out of scope for v1.1.0.
+- The interface supports Simplified Chinese and English (switch in the top bar); the READMEs are bilingual.
 - Panels preserve the aspect ratio of their regions. Available layouts are bottom row and right column; custom grids / free panel placement are on the roadmap.
 - Magnification enlarges existing pixels; InsetLab does not perform super-resolution.
 - Large images are supported subject to browser canvas limits, which is why output-size guards are enforced.
@@ -214,7 +222,8 @@ The smoke suite in `tests/insetlab.spec.js` covers:
 - click-to-add, property edits, undo and delete,
 - drag-to-draw custom regions,
 - comparison-set import, proportional resolution mapping, transparent 600 DPI batch ZIP export,
-- export dialog focus trap, Escape handling and focus restore.
+- export dialog focus trap, Escape handling and focus restore,
+- language switching: translated UI, edits preserved, `localStorage` persistence, `?lang=` override, English single PNG and English-named batch ZIP.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for manual checks and contribution guidelines.
 
@@ -224,7 +233,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for manual checks and contribution guid
 
 - [ ] Additional panel layouts (2×2 grid, custom positions, draggable panels)
 - [ ] Save/load reusable layout presets (JSON)
-- [ ] English UI / language switch
+- [x] Bilingual interface (简体中文 / English)
 - [ ] More export formats (TIFF, PDF, SVG wrapper)
 - [ ] Expanded automated coverage (edge cases, different aspect ratios, large-image guards)
 - [ ] Optional journal-style presets (line widths, label fonts, spacing)

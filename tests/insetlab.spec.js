@@ -7,10 +7,10 @@ const { pathToFileURL } = require('url');
 const APP_URL = pathToFileURL(path.resolve(__dirname, '..', 'index.html')).href;
 
 /** Open the app and start collecting uncaught page errors. */
-async function openApp(page) {
+async function openApp(page, query = '') {
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
-  await page.goto(APP_URL);
+  await page.goto(APP_URL + query);
   await expect(page.locator('#roiCount')).toHaveText('3');
   await page.waitForTimeout(200);
   return errors;
@@ -243,6 +243,121 @@ test('export dialog traps focus, restores it and closes with Escape', async ({ p
   await page.keyboard.press('Control+s');
   await expect(page.locator('#exportModal')).toBeVisible();
   await page.keyboard.press('Escape');
+  await expect(page.locator('#exportModal')).toBeHidden();
+
+  expect(errors).toEqual([]);
+});
+
+test('language switch translates the UI, keeps edits and persists', async ({ page }) => {
+  const errors = await openApp(page);
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('导出图像');
+
+  // Create and style a region before switching languages.
+  const p = await mainToClient(page, 1228, 14, 14, 250, 640);
+  await page.mouse.click(p.x, p.y);
+  await page.click('.swatch[data-color="#1F6FEB"]');
+  await expect(page.locator('#propTitle')).toHaveText('局部放大 04');
+
+  await page.click('#langSeg button[data-lang="en"]');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveTitle('InsetLab · Demo Plate');
+  await expect(page.locator('#docName')).toHaveText('Demo Plate');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('Export');
+  await expect(page.locator('#groupHint')).toHaveText('Add images to this set to apply the current boxes and layout to all of them.');
+  await expect(page.locator('.insp-tab[data-tab="layout"]')).toHaveText('Layout & Output');
+  await expect(page.locator('#propTitle')).toHaveText('Zoom 04');
+  await expect(page.locator('#roiCount')).toHaveText('4');
+  await expect(page.locator('#colorHex')).toHaveText('#1F6FEB');
+  await expect(page.locator('.swatch[data-color="#D9382C"]')).toHaveAttribute('title', 'Vermilion #D9382C');
+  await expect(page.locator('#langSeg button[data-lang="en"]')).toHaveClass(/active/);
+
+  await page.click('#exportBtn');
+  await expect(page.locator('#exportTitle')).toHaveText('Export Figure');
+  await expect(page.locator('#expNameLabel')).toHaveText('File Name');
+  await expect(page.locator('#exportFilename')).toHaveValue('Demo Plate_inset');
+  await expect(page.locator('#exportConfirmLabel')).toHaveText('Export PNG');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#exportModal')).toBeHidden();
+
+  // The choice survives a reload.
+  await page.reload();
+  await expect(page.locator('#roiCount')).toHaveText('3');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('Export');
+  await page.click('#exportBtn');
+  await expect(page.locator('#exportFilename')).toHaveValue('Demo Plate_inset');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#exportModal')).toBeHidden();
+
+  // Switching back restores the Chinese interface.
+  await page.click('#langSeg button[data-lang="zh"]');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(page).toHaveTitle('InsetLab · 示例标板');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('导出图像');
+  await expect(page.locator('#groupHint')).toHaveText('添加同组图片，当前提取框与版面自动套用到全部。');
+  await expect(page.locator('#propTitle')).toHaveText('局部放大 01');
+
+  // ?lang=en overrides the stored preference; a bare URL uses it again.
+  await page.goto(APP_URL + '?lang=en');
+  await expect(page.locator('#roiCount')).toHaveText('3');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('Export');
+  await page.goto(APP_URL);
+  await expect(page.locator('#roiCount')).toHaveText('3');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('导出图像');
+
+  expect(errors).toEqual([]);
+});
+
+test('English UI exports a single PNG and an English-named batch ZIP', async ({ page }) => {
+  const errors = await openApp(page, '?lang=en');
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('Export');
+
+  await page.click('#exportBtn');
+  await expect(page.locator('#exportTitle')).toHaveText('Export Figure');
+  await expect(page.locator('#exportFilename')).toHaveValue('Demo Plate_inset');
+  await expect(page.locator('#exportConfirmLabel')).toHaveText('Export PNG');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.click('#exportConfirm')
+  ]);
+  expect(download.suggestedFilename()).toBe('Demo Plate_inset.png');
+  const png = fs.readFileSync(await download.path());
+  expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+  expect(png.readUInt32BE(16)).toBe(1228);
+  expect(png.readUInt32BE(20)).toBe(1174);
+  await expect(page.locator('#exportModal')).toBeHidden();
+
+  const overlayShown = await dropSyntheticSet(page, [
+    { name: 'alpha.png', w: 800, h: 500, c1: '#264653', c2: '#e9c46a' },
+    { name: 'beta.png', w: 600, h: 375, c1: '#2a9d8f', c2: '#e76f51' }
+  ]);
+  expect(overlayShown).toBe(true);
+  await expect(page.locator('#groupCount')).toHaveText('2');
+  await expect(page.locator('#exportBtnLabel')).toHaveText('Batch Export');
+  await expect(page.locator('#exportBtnCount')).toHaveText('2');
+  await expect(page.locator('#syncBadge')).toHaveText('Set sync · 2 images');
+  await expect(page.locator('#groupHint')).toHaveText('All images share one set of boxes and layout; switching only changes the preview.');
+
+  await page.click('#exportBtn');
+  await expect(page.locator('#exportTitle')).toHaveText('Batch Export Figures');
+  await expect(page.locator('#expNameLabel')).toHaveText('ZIP Name');
+  await expect(page.locator('#exportFilename')).toHaveValue('alpha_and_1_more_inset');
+  await expect(page.locator('#exportConfirmLabel')).toHaveText('Export 2 · ZIP');
+  await expect(page.locator('#expDims')).toContainText('2 images');
+  const [zipDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.click('#exportConfirm')
+  ]);
+  expect(zipDownload.suggestedFilename()).toBe('alpha_and_1_more_inset.zip');
+  const zip = fs.readFileSync(await zipDownload.path());
+  expect(zip.includes(Buffer.from('alpha_inset.png'))).toBe(true);
+  expect(zip.includes(Buffer.from('beta_inset.png'))).toBe(true);
   await expect(page.locator('#exportModal')).toBeHidden();
 
   expect(errors).toEqual([]);

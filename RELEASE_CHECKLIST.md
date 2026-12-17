@@ -1,22 +1,25 @@
-# Release checklist — InsetLab v1.0.0
+# Release checklist — InsetLab v1.1.0
 
 This repository was prepared locally in `E:/projects/insetlab` (outside the thesis repository, so no paper images or `.workbuddy/` files are included). The remaining steps require your GitHub account.
+
+`v1.1.0` adds the Simplified Chinese / English interface switch on top of the initial `v1.0.0` release.
 
 ## Already done locally
 
 - [x] Clean, standalone repository with `index.html` (single-file tool) and enhanced page metadata (description, favicon, theme color, Open Graph title/description).
 - [x] `LICENSE` (MIT, "InsetLab Contributors"), `.gitignore`, `.gitattributes`, `CHANGELOG.md`.
-- [x] Bilingual documentation: `README.md` (English) and `README.zh-CN.md` (简体中文).
+- [x] Bilingual documentation: `README.md` (English) and `README.zh-CN.md` (简体中文), including the interface-language section.
 - [x] `CONTRIBUTING.md`, issue templates, and this release checklist.
+- [x] Bilingual interface (`中 / EN` switch, `localStorage` persistence, `?lang=en` / `?lang=zh` override, language-aware demo plate and default export names).
 - [x] Screenshots and social preview generated only from the built-in demo plate and synthetic demo images:
-  - `docs/screenshot-main.png`
-  - `docs/screenshot-group.png`
-  - `docs/screenshot-export.png`
+  - `docs/screenshot-main.png` / `docs/screenshot-main-en.png`
+  - `docs/screenshot-group.png` / `docs/screenshot-group-en.png`
+  - `docs/screenshot-export.png` / `docs/screenshot-export-en.png`
   - `docs/social-preview.png` (1280 × 640)
-- [x] Playwright smoke tests (5 tests) passing locally.
+- [x] Playwright smoke tests (7 tests) passing locally, including language switching and English exports.
 - [x] GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - [x] `package-lock.json` generated for reproducible `npm ci`.
-- [x] Git repository initialized, initial commit created, and `v1.0.0` tag created.
+- [x] Git repository initialized with `main`, initial `v1.0.0` commit/tag, and the `v1.1.0` feature commit/tag.
 
 ## 1. Create the GitHub repository
 
@@ -33,7 +36,14 @@ Create an empty public repository named **`insetlab`** (no README, no `.gitignor
 cd E:/projects/insetlab
 git remote add origin git@github.com:<your-username>/insetlab.git
 git push -u origin main
-git push origin v1.0.0
+git push origin v1.0.0 v1.1.0
+```
+
+If `v1.0.0` was already pushed earlier, just push the new commit and tag:
+
+```bash
+git push origin main
+git push origin v1.1.0
 ```
 
 If you use HTTPS instead of SSH, use `https://github.com/<your-username>/insetlab.git`.
@@ -48,6 +58,7 @@ Check that the CI workflow finishes green in the **Actions** tab.
 4. Wait for deployment, then open `https://<your-username>.github.io/insetlab/` and verify:
    - the demo plate loads,
    - importing an image works,
+   - the **中 / EN** language switch works and survives a reload (also check `?lang=en`),
    - single export and batch ZIP download work.
 5. Add the live URL:
    - to the repository **Website** field (top-right of the repo page),
@@ -71,15 +82,15 @@ git push
 ## 5. Publish the release
 
 1. Open **Releases → Draft a new release**.
-2. Choose tag **`v1.0.0`** (already pushed).
-3. Title: `InsetLab v1.0.0`.
-4. Copy the `1.0.0` section from `CHANGELOG.md` into the release notes.
-5. Publish the release.
+2. Choose tag **`v1.1.0`** (already created locally and pushed in step 2).
+3. Title: `InsetLab v1.1.0`.
+4. Copy the `1.1.0` section from `CHANGELOG.md` into the release notes.
+5. Publish the release. (Keep the existing `v1.0.0` release if you already published it.)
 
 ## 6. Optional follow-ups
 
 - [ ] Announce with the live demo link, e.g. lab groups, 知乎 / 小红书 / V2EX / 少数派, or relevant awesome lists. Use only the built-in demo plate or synthetic images in public posts.
-- [ ] Add an English UI / i18n PR if you want to reach international users.
+- [ ] Mention the bilingual interface in posts aimed at international users, and link to `?lang=en`.
 - [ ] Add CODE_OF_CONDUCT.md if the project starts receiving community contributions.
 - [ ] Update `README` roadmap checkboxes as features land.
 

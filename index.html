@@ -111,6 +111,16 @@ svg{display:block}
 .icon-btn:active:not(:disabled){background:#EAE7DF}
 .icon-btn:disabled{opacity:.28}
 .top-divider{width:1px;height:22px;background:var(--line);margin:0 3px;flex:none}
+.lang-seg{
+  display:inline-flex;align-items:center;height:30px;padding:2px;border:1px solid var(--line-2);border-radius:8px;
+  background:var(--surface-soft);gap:1px;flex:none;
+}
+.lang-seg button{
+  height:24px;min-width:25px;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:700;color:var(--muted);
+  letter-spacing:.01em;transition:background .13s ease,color .13s ease;
+}
+.lang-seg button:hover{color:var(--ink)}
+.lang-seg button.active{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(20,22,25,.18)}
 .btn{
   height:36px;padding:0 14px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
   font-size:12.5px;font-weight:600;white-space:nowrap;letter-spacing:.01em;
@@ -344,12 +354,13 @@ svg{display:block}
 
 .prop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
 .prop-ident{display:flex;align-items:center;gap:10px;min-width:0}
+.prop-ident > div{min-width:0}
 .prop-badge{
   width:35px;height:35px;border-radius:9px;display:grid;place-items:center;flex:none;
   font:700 11.5px var(--font-mono);color:#fff;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
 }
-.prop-title{font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap}
-.prop-sub{font:500 10px var(--font-mono);color:var(--muted);margin-top:2px;white-space:nowrap;letter-spacing:-.01em}
+.prop-title{font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop-sub{font:500 10px var(--font-mono);color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .prop-tools{display:flex;align-items:center;gap:1px;flex:none}
 .prop-tools .icon-btn{width:27px;height:27px;border-radius:7px;color:var(--muted)}
 .prop-tools .icon-btn .ico{width:15px;height:15px}
@@ -609,6 +620,12 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
   .doc-dims{display:none}
   .doc-sep{display:none}
   .status-right span{display:none}
+  .topbar{padding:0 11px;gap:6px}
+  .top-actions{gap:5px}
+  .top-actions .btn{padding:0 9px;gap:5px}
+  .top-actions .top-divider{margin:0 1px}
+  .doc-chip{max-width:240px;padding:0 9px}
+  .doc-name{max-width:110px}
 }
 @media (max-height:760px){
   .side-head{padding-top:15px;padding-bottom:8px}
@@ -640,10 +657,10 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
       </div>
       <div class="brand-name">InsetLab</div>
       <div class="brand-divider"></div>
-      <div class="brand-sub">论文局部放大图</div>
+      <div class="brand-sub" data-i18n="brand.sub">论文局部放大图</div>
     </div>
 
-    <div class="doc-chip" id="docChip" title="当前预览的图片">
+    <div class="doc-chip" id="docChip" title="当前预览的图片" data-i18n-title="top.docTitle">
       <span class="doc-dot"></span>
       <span class="doc-group" id="docGroup" hidden>1/3</span>
       <span class="doc-name" id="docName">示例标板</span>
@@ -653,47 +670,52 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 
     <div class="top-actions">
       <div class="history-group">
-        <button class="icon-btn" id="undoBtn" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>
+        <button class="icon-btn" id="undoBtn" type="button" title="撤销 (Ctrl+Z)" data-i18n-title="top.undo" aria-label="撤销" data-i18n-aria="top.undoAria" disabled>
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
         </button>
-        <button class="icon-btn" id="redoBtn" type="button" title="重做 (Ctrl+Shift+Z)" aria-label="重做" disabled>
+        <button class="icon-btn" id="redoBtn" type="button" title="重做 (Ctrl+Shift+Z)" data-i18n-title="top.redo" aria-label="重做" data-i18n-aria="top.redoAria" disabled>
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
         </button>
       </div>
       <span class="top-divider"></span>
-      <button class="btn btn-outline" id="importBtn" type="button" title="导入新的一组图片（可多选，Ctrl+O）">
+      <button class="btn btn-outline" id="importBtn" type="button" title="导入新的一组图片（可多选，Ctrl+O）" data-i18n-title="top.importTitle">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4m0 0L7.8 8.2M12 4l4.2 4.2"/><path d="M4 15v3.2A1.8 1.8 0 0 0 5.8 20h12.4a1.8 1.8 0 0 0 1.8-1.8V15"/></svg>
-        导入图片
+        <span data-i18n="top.import">导入图片</span>
       </button>
-      <button class="btn btn-primary" id="exportBtn" type="button" title="导出合成图 (Ctrl+S)">
+      <button class="btn btn-primary" id="exportBtn" type="button" title="导出合成图 (Ctrl+S)" data-i18n-title="top.exportTitle">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11.5m0 0 4.2-4.2M12 15.5l-4.2-4.2"/><path d="M4 16v2.2A1.8 1.8 0 0 0 5.8 20h12.4a1.8 1.8 0 0 0 1.8-1.8V16"/></svg>
-        <span id="exportBtnLabel">导出图像</span>
+        <span id="exportBtnLabel" data-i18n="top.export">导出图像</span>
         <span class="btn-count" id="exportBtnCount" hidden>3</span>
       </button>
+      <span class="top-divider"></span>
+      <div class="lang-seg" id="langSeg" role="group" aria-label="界面语言 / Interface language">
+        <button type="button" data-lang="zh" class="active" aria-pressed="true" title="中文界面" aria-label="中文界面">中</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English interface" aria-label="English interface">EN</button>
+      </div>
     </div>
   </header>
 
   <div class="workspace">
     <!-- Left sidebar -->
-    <aside class="sidebar left" aria-label="同组图片与放大区域">
+    <aside class="sidebar left" aria-label="同组图片与放大区域" data-i18n-aria="left.asideAria">
       <div class="side-head group-head">
         <div>
           <div class="eyebrow">COMPARISON SET</div>
-          <h2>同组图片 <span class="count-pill" id="groupCount">1</span></h2>
+          <h2><span data-i18n="left.groupTitle">同组图片</span> <span class="count-pill" id="groupCount">1</span></h2>
         </div>
-        <button class="icon-btn boxed" id="addGroupBtn" type="button" title="添加同组图片（可多选，自动套用当前提取框与版面）" aria-label="添加同组图片">
+        <button class="icon-btn boxed" id="addGroupBtn" type="button" title="添加同组图片（可多选，自动套用当前提取框与版面）" data-i18n-title="left.groupAddTitle" aria-label="添加同组图片" data-i18n-aria="left.groupAddAria">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
-      <div class="group-list" id="groupList" aria-label="同组图片列表"></div>
-      <div class="group-hint" id="groupHint">添加同组图片，当前提取框与版面自动套用到全部。</div>
+      <div class="group-list" id="groupList" aria-label="同组图片列表" data-i18n-aria="left.groupListAria"></div>
+      <div class="group-hint" id="groupHint" data-i18n="group.hintSingle">添加同组图片，当前提取框与版面自动套用到全部。</div>
       <div class="side-rule"></div>
       <div class="side-head regions-head">
         <div>
           <div class="eyebrow">ZOOM REGIONS</div>
-          <h2>放大区域 <span class="count-pill" id="roiCount">0</span></h2>
+          <h2><span data-i18n="left.regionTitle">放大区域</span> <span class="count-pill" id="roiCount">0</span></h2>
         </div>
-        <button class="icon-btn boxed" id="addRoiBtn" type="button" title="在画面中心新增一个放大区域" aria-label="新增放大区域">
+        <button class="icon-btn boxed" id="addRoiBtn" type="button" title="在画面中心新增一个放大区域" data-i18n-title="left.regionAddTitle" aria-label="新增放大区域" data-i18n-aria="left.regionAddAria">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
@@ -702,63 +724,63 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
         <div class="roi-empty-icon">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><path d="M12 9v6M9 12h6"/></svg>
         </div>
-        <h3>还没有放大区域</h3>
-        <p>在中间主图上单击任意位置，或按住拖拽框出一块区域，放大面板会立即生成。</p>
+        <h3 data-i18n="left.emptyTitle">还没有放大区域</h3>
+        <p data-i18n="left.emptyDesc">在中间主图上单击任意位置，或按住拖拽框出一块区域，放大面板会立即生成。</p>
         <button class="btn btn-soft" id="addRoiEmpty" type="button" style="height:32px;font-size:11.5px;padding:0 12px">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="width:13px;height:13px"><path d="M12 5v14M5 12h14"/></svg>
-          在中心新增区域
+          <span data-i18n="left.emptyBtn">在中心新增区域</span>
         </button>
       </div>
       <div class="tips-card">
         <div class="tips-title">QUICK GUIDE</div>
-        <div class="tip-row"><kbd>单击</kbd><span>在主图空白处新建放大框</span></div>
-        <div class="tip-row"><kbd>拖拽</kbd><span>在主图空白处框选区域</span></div>
-        <div class="tip-row"><kbd>Ctrl 滚轮</kbd><span>缩放合成预览视图</span></div>
-        <div class="tip-row"><kbd>方向键</kbd><span>微调位置（Shift 加速）</span></div>
-        <div class="tip-row"><kbd>Ctrl Z</kbd><span>撤销上一步操作</span></div>
+        <div class="tip-row"><kbd data-i18n="left.tip1Key">单击</kbd><span data-i18n="left.tip1">在主图空白处新建放大框</span></div>
+        <div class="tip-row"><kbd data-i18n="left.tip2Key">拖拽</kbd><span data-i18n="left.tip2">在主图空白处框选区域</span></div>
+        <div class="tip-row"><kbd data-i18n="left.tip3Key">Ctrl 滚轮</kbd><span data-i18n="left.tip3">缩放合成预览视图</span></div>
+        <div class="tip-row"><kbd data-i18n="left.tip4Key">方向键</kbd><span data-i18n="left.tip4">微调位置（Shift 加速）</span></div>
+        <div class="tip-row"><kbd data-i18n="left.tip5Key">Ctrl Z</kbd><span data-i18n="left.tip5">撤销上一步操作</span></div>
       </div>
     </aside>
 
     <!-- Center viewport -->
-    <main class="viewport" aria-label="合成预览与编辑区">
+    <main class="viewport" aria-label="合成预览与编辑区" data-i18n-aria="vp.areaAria">
       <div class="viewport-bar">
         <div class="vp-left">
-          <div class="vp-title"><span class="live-dot"></span>合成预览</div>
+          <div class="vp-title"><span class="live-dot"></span><span data-i18n="vp.title">合成预览</span></div>
           <span class="sync-badge" id="syncBadge" hidden>同组同步 · 3 张</span>
-          <div class="vp-hint" id="vpHint">在主图上单击或拖拽，创建第一个放大区域</div>
+          <div class="vp-hint" id="vpHint" data-i18n="vp.hint">在主图上单击或拖拽，创建第一个放大区域</div>
         </div>
-        <div class="zoom-tools" role="group" aria-label="预览视图缩放">
-          <button type="button" id="zoomOutBtn" title="缩小视图 (-)" aria-label="缩小视图">
+        <div class="zoom-tools" role="group" aria-label="预览视图缩放" data-i18n-aria="vp.zoomGroupAria">
+          <button type="button" id="zoomOutBtn" title="缩小视图 (-)" data-i18n-title="vp.zoomOutTitle" aria-label="缩小视图" data-i18n-aria="vp.zoomOutAria">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
           </button>
-          <span class="zoom-readout" id="zoomReadout" title="当前预览缩放比例">—</span>
-          <button type="button" id="zoomInBtn" title="放大视图 (+)" aria-label="放大视图">
+          <span class="zoom-readout" id="zoomReadout" title="当前预览缩放比例" data-i18n-title="vp.zoomReadoutTitle">—</span>
+          <button type="button" id="zoomInBtn" title="放大视图 (+)" data-i18n-title="vp.zoomInTitle" aria-label="放大视图" data-i18n-aria="vp.zoomInAria">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
           <span class="tools-sep"></span>
-          <button type="button" class="fit-btn active" id="fitBtn" title="适应窗口 (0)">适应</button>
+          <button type="button" class="fit-btn active" id="fitBtn" title="适应窗口 (0)" data-i18n-title="vp.fitTitle" data-i18n="vp.fit">适应</button>
         </div>
       </div>
 
       <div class="canvas-scroll" id="canvasScroll">
         <div class="canvas-pad" id="canvasPad">
-          <canvas id="stage" class="stage" tabindex="0" aria-label="论文配图合成预览画布"></canvas>
+          <canvas id="stage" class="stage" tabindex="0" aria-label="论文配图合成预览画布" data-i18n-aria="vp.canvasAria"></canvas>
         </div>
       </div>
 
       <div class="statusbar">
         <div class="status-left">
-          <span class="status-item"><span class="sk">主图</span><b id="statusMain">—</b></span>
+          <span class="status-item"><span class="sk" data-i18n="status.main">主图</span><b id="statusMain">—</b></span>
           <span class="status-sep"></span>
-          <span class="status-item"><span class="sk">合成输出</span><b id="statusOut">—</b></span>
+          <span class="status-item"><span class="sk" data-i18n="status.output">合成输出</span><b id="statusOut">—</b></span>
           <span class="status-sep"></span>
-          <span class="status-item"><span class="sk">区域</span><b id="statusCount">0</b></span>
+          <span class="status-item"><span class="sk" data-i18n="status.regions">区域</span><b id="statusCount">0</b></span>
           <span class="status-sep" id="statusGroupSep" hidden></span>
-          <span class="status-item" id="statusGroupWrap" hidden><span class="sk">同组</span><b id="statusGroup">1 张</b></span>
+          <span class="status-item" id="statusGroupWrap" hidden><span class="sk" data-i18n="status.set">同组</span><b id="statusGroup">1 张</b></span>
         </div>
-        <div class="status-right" title="所有计算均在浏览器本地完成">
+        <div class="status-right" title="所有计算均在浏览器本地完成" data-i18n-title="status.localTitle">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
-          <span>本地处理 · 图片不会上传</span>
+          <span data-i18n="status.local">本地处理 · 图片不会上传</span>
         </div>
       </div>
 
@@ -767,18 +789,18 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
           <div class="drop-ico">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4m0 0L7.8 8.2M12 4l4.2 4.2"/><path d="M4 15v3.2A1.8 1.8 0 0 0 5.8 20h12.4a1.8 1.8 0 0 0 1.8-1.8V15"/></svg>
           </div>
-          <strong>松开鼠标，导入图片</strong>
-          <span>可一次拖入多张组成对比组；支持 PNG、JPG、WebP，也可 Ctrl+V 粘贴</span>
+          <strong data-i18n="drop.title">松开鼠标，导入图片</strong>
+          <span data-i18n="drop.desc">可一次拖入多张组成对比组；支持 PNG、JPG、WebP，也可 Ctrl+V 粘贴</span>
         </div>
       </div>
       <div class="toast-stack" id="toastStack" aria-live="polite"></div>
     </main>
 
     <!-- Right sidebar -->
-    <aside class="sidebar right" aria-label="属性与版面设置">
+    <aside class="sidebar right" aria-label="属性与版面设置" data-i18n-aria="right.asideAria">
       <div class="insp-tabs" role="tablist">
-        <button class="insp-tab active" type="button" role="tab" aria-selected="true" data-tab="roi">区域属性</button>
-        <button class="insp-tab" type="button" role="tab" aria-selected="false" data-tab="layout">版面与输出</button>
+        <button class="insp-tab active" type="button" role="tab" aria-selected="true" data-tab="roi" data-i18n="tabs.roi">区域属性</button>
+        <button class="insp-tab" type="button" role="tab" aria-selected="false" data-tab="layout" data-i18n="tabs.layout">版面与输出</button>
       </div>
       <div class="insp-scroll">
         <!-- ROI tab -->
@@ -787,11 +809,11 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
             <div class="insp-empty-icon">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="2.6"/><path d="m14 14 2.6 2.6"/></svg>
             </div>
-            <h3>未选中放大区域</h3>
-            <p>在主图中单击或拖拽创建放大框，或在左侧列表、下方放大面板中选择已有区域，即可精确调整外观与倍数。</p>
+            <h3 data-i18n="empty.title">未选中放大区域</h3>
+            <p data-i18n="empty.desc">在主图中单击或拖拽创建放大框，或在左侧列表、下方放大面板中选择已有区域，即可精确调整外观与倍数。</p>
             <div class="insp-stats">
-              <div><span>放大区域</span><strong id="emptyRoiCount">0 个</strong></div>
-              <div><span>合成尺寸</span><strong id="emptyOutSize">—</strong></div>
+              <div><span data-i18n="empty.regions">放大区域</span><strong id="emptyRoiCount">0 个</strong></div>
+              <div><span data-i18n="empty.size">合成尺寸</span><strong id="emptyOutSize">—</strong></div>
             </div>
           </div>
 
@@ -805,17 +827,17 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
                 </div>
               </div>
               <div class="prop-tools">
-                <button class="icon-btn" id="upBtn" type="button" title="上移图层顺序" aria-label="上移">
+                <button class="icon-btn" id="upBtn" type="button" title="上移图层顺序" data-i18n-title="prop.upTitle" aria-label="上移" data-i18n-aria="prop.upAria">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14.5 6-6 6 6"/></svg>
                 </button>
-                <button class="icon-btn" id="downBtn" type="button" title="下移图层顺序" aria-label="下移">
+                <button class="icon-btn" id="downBtn" type="button" title="下移图层顺序" data-i18n-title="prop.downTitle" aria-label="下移" data-i18n-aria="prop.downAria">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
                 </button>
-                <button class="icon-btn" id="dupBtn" type="button" title="复制区域 (Ctrl+D)" aria-label="复制区域">
+                <button class="icon-btn" id="dupBtn" type="button" title="复制区域 (Ctrl+D)" data-i18n-title="prop.dupTitle" aria-label="复制区域" data-i18n-aria="prop.dupAria">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M5.5 15V6.5a1 1 0 0 1 1-1H15"/></svg>
                 </button>
                 <span class="p-sep"></span>
-                <button class="icon-btn danger" id="delBtn" type="button" title="删除区域 (Delete)" aria-label="删除区域">
+                <button class="icon-btn danger" id="delBtn" type="button" title="删除区域 (Delete)" data-i18n-title="prop.delTitle" aria-label="删除区域" data-i18n-aria="prop.delAria">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.9a.9.9 0 0 1 .9-.9h3.2a.9.9 0 0 1 .9.9V7"/><path d="M6.5 7 7.4 18.9a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10.2 11v5.4M13.8 11v5.4"/></svg>
                 </button>
               </div>
@@ -823,77 +845,77 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 
             <section class="sec">
               <div class="sec-head">
-                <h3>位置与尺寸</h3>
-                <span class="sec-note">原图像素</span>
+                <h3 data-i18n="sec.pos">位置与尺寸</h3>
+                <span class="sec-note" data-i18n="sec.posNote">原图像素</span>
               </div>
               <div class="geom-grid">
                 <label class="field">
-                  <span class="field-label">X 坐标 <em>LEFT</em></span>
-                  <span class="input-unit"><input id="inpX" type="number" step="1" inputmode="numeric" aria-label="方框左边界 X 坐标"><em>px</em></span>
+                  <span class="field-label"><span data-i18n="prop.x">X 坐标</span> <em>LEFT</em></span>
+                  <span class="input-unit"><input id="inpX" type="number" step="1" inputmode="numeric" aria-label="方框左边界 X 坐标" data-i18n-aria="prop.xAria"><em>px</em></span>
                 </label>
                 <label class="field">
-                  <span class="field-label">Y 坐标 <em>TOP</em></span>
-                  <span class="input-unit"><input id="inpY" type="number" step="1" inputmode="numeric" aria-label="方框上边界 Y 坐标"><em>px</em></span>
+                  <span class="field-label"><span data-i18n="prop.y">Y 坐标</span> <em>TOP</em></span>
+                  <span class="input-unit"><input id="inpY" type="number" step="1" inputmode="numeric" aria-label="方框上边界 Y 坐标" data-i18n-aria="prop.yAria"><em>px</em></span>
                 </label>
                 <label class="field">
-                  <span class="field-label">宽度 <em>W</em></span>
-                  <span class="input-unit"><input id="inpW" type="number" step="1" min="1" inputmode="numeric" aria-label="方框宽度"><em>px</em></span>
+                  <span class="field-label"><span data-i18n="prop.w">宽度</span> <em>W</em></span>
+                  <span class="input-unit"><input id="inpW" type="number" step="1" min="1" inputmode="numeric" aria-label="方框宽度" data-i18n-aria="prop.wAria"><em>px</em></span>
                 </label>
                 <label class="field">
-                  <span class="field-label">高度 <em>H</em></span>
-                  <span class="input-unit"><input id="inpH" type="number" step="1" min="1" inputmode="numeric" aria-label="方框高度"><em>px</em></span>
+                  <span class="field-label"><span data-i18n="prop.h">高度</span> <em>H</em></span>
+                  <span class="input-unit"><input id="inpH" type="number" step="1" min="1" inputmode="numeric" aria-label="方框高度" data-i18n-aria="prop.hAria"><em>px</em></span>
                 </label>
               </div>
             </section>
 
             <section class="sec">
               <div class="sec-head">
-                <h3>框线样式</h3>
+                <h3 data-i18n="sec.stroke">框线样式</h3>
                 <span class="sec-hex" id="colorHex">#D9382C</span>
               </div>
-              <div class="swatches" id="swatches" aria-label="框线颜色"></div>
+              <div class="swatches" id="swatches" aria-label="框线颜色" data-i18n-aria="prop.swatchAria"></div>
               <div class="slider-head" style="margin-top:2px">
-                <label for="strokeRange">线条粗细</label>
-                <span class="num-unit"><input id="strokeNum" type="number" min="0.5" max="120" step="0.5" inputmode="decimal" aria-label="线条粗细"><span>px</span></span>
+                <label for="strokeRange" data-i18n="prop.stroke">线条粗细</label>
+                <span class="num-unit"><input id="strokeNum" type="number" min="0.5" max="120" step="0.5" inputmode="decimal" aria-label="线条粗细" data-i18n-aria="prop.strokeAria"><span>px</span></span>
               </div>
-              <input type="range" id="strokeRange" min="0.5" max="40" step="0.5" value="5" aria-label="线条粗细滑块">
+              <input type="range" id="strokeRange" min="0.5" max="40" step="0.5" value="5" aria-label="线条粗细滑块" data-i18n-aria="prop.strokeRangeAria">
             </section>
 
             <section class="sec">
               <div class="sec-head">
-                <h3>局部放大</h3>
+                <h3 data-i18n="sec.zoom">局部放大</h3>
                 <span class="sec-note" id="panelDims">面板 —</span>
               </div>
               <div class="zoom-block">
                 <div class="zoom-display"><output id="zoomBig">3.00</output><small>×</small></div>
                 <div class="stepper">
-                  <button type="button" id="zoomMinus" title="减小 0.1×" aria-label="减小放大倍数">
+                  <button type="button" id="zoomMinus" title="减小 0.1×" data-i18n-title="prop.zoomMinusTitle" aria-label="减小放大倍数" data-i18n-aria="prop.zoomMinusAria">
                     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 12h14"/></svg>
                   </button>
-                  <input id="zoomNum" type="number" min="1" max="12" step="0.05" inputmode="decimal" aria-label="放大倍数">
+                  <input id="zoomNum" type="number" min="1" max="12" step="0.05" inputmode="decimal" aria-label="放大倍数" data-i18n-aria="prop.zoomAria">
                   <span class="suffix">×</span>
-                  <button type="button" id="zoomPlus" title="增大 0.1×" aria-label="增大放大倍数">
+                  <button type="button" id="zoomPlus" title="增大 0.1×" data-i18n-title="prop.zoomPlusTitle" aria-label="增大放大倍数" data-i18n-aria="prop.zoomPlusAria">
                     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                   </button>
                 </div>
               </div>
-              <input type="range" id="zoomRange" min="1" max="8" step="0.05" value="3" aria-label="放大倍数滑块">
+              <input type="range" id="zoomRange" min="1" max="8" step="0.05" value="3" aria-label="放大倍数滑块" data-i18n-aria="prop.zoomRangeAria">
               <div class="zoom-scale"><span>1×</span><span id="zoomMaxLabel">8×</span></div>
               <div class="mini-actions">
-                <button class="mini-btn" id="syncZoomBtn" type="button" title="把当前倍数应用到全部放大区域">
+                <button class="mini-btn" id="syncZoomBtn" type="button" title="把当前倍数应用到全部放大区域" data-i18n-title="prop.syncZoomTitle">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M4 12h9M4 17h9"/><path d="m15.5 15 3 2.5 3-2.5M18.5 17.5V8"/></svg>
-                  同步至全部
+                  <span data-i18n="prop.syncZoom">同步至全部</span>
                 </button>
-                <button class="mini-btn" id="fillZoomBtn" type="button" title="自动计算统一倍数，让放大面板恰好铺满主图宽度">
+                <button class="mini-btn" id="fillZoomBtn" type="button" title="自动计算统一倍数，让放大面板恰好铺满主图宽度" data-i18n-title="prop.fillTitleW">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h16v3M4 16v3h16v-3M8 12h8m0 0-2.2-2.2M16 12l-2.2 2.2"/></svg>
-                  <span id="fillZoomLabel">铺满主图宽度</span>
+                  <span id="fillZoomLabel" data-i18n="prop.fillWidth">铺满主图宽度</span>
                 </button>
               </div>
-              <p class="hint-line">放大面板直接取自方框内的原始像素，面板边长 = 方框边长 × 放大倍数。</p>
+              <p class="hint-line" data-i18n="prop.zoomHint">放大面板直接取自方框内的原始像素，面板边长 = 方框边长 × 放大倍数。</p>
             </section>
 
             <div class="prop-foot">
-              <span class="foot-hint">方向键微调 1 px · Shift + 方向键微调 10 px</span>
+              <span class="foot-hint" data-i18n="prop.footHint">方向键微调 1 px · Shift + 方向键微调 10 px</span>
             </div>
           </div>
         </div>
@@ -902,78 +924,78 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
         <div class="tab-panel" id="tabLayout" hidden>
           <section class="sec">
             <div class="sec-head">
-              <h3>面板位置</h3>
-              <span class="sec-note">自动居中对齐</span>
+              <h3 data-i18n="layout.pos">面板位置</h3>
+              <span class="sec-note" data-i18n="layout.posNote">自动居中对齐</span>
             </div>
             <div class="layout-cards" id="layoutCards">
               <button class="layout-card active" type="button" data-layout="bottom" aria-pressed="true">
                 <span class="layout-thumb thumb-bottom"><span class="lt-main"></span><span class="lt-row"><i></i><i></i><i></i></span></span>
-                <span class="lc-text"><strong>下方横排</strong><small>主图在上，面板并排于下方</small></span>
+                <span class="lc-text"><strong data-i18n="layout.bottom">下方横排</strong><small data-i18n="layout.bottomDesc">主图在上，面板并排于下方</small></span>
               </button>
               <button class="layout-card" type="button" data-layout="right" aria-pressed="false">
                 <span class="layout-thumb thumb-right"><span class="lt-main"></span><span class="lt-col"><i></i><i></i><i></i></span></span>
-                <span class="lc-text"><strong>右侧竖排</strong><small>主图在左，面板竖排于右侧</small></span>
+                <span class="lc-text"><strong data-i18n="layout.right">右侧竖排</strong><small data-i18n="layout.rightDesc">主图在左，面板竖排于右侧</small></span>
               </button>
             </div>
           </section>
 
           <section class="sec">
             <div class="sec-head">
-              <h3>画布与间距</h3>
-              <button class="link-btn" id="resetLayoutBtn" type="button" title="恢复当前图片的默认留白、间距与编号字号">恢复默认</button>
+              <h3 data-i18n="layout.canvas">画布与间距</h3>
+              <button class="link-btn" id="resetLayoutBtn" type="button" title="恢复当前图片的默认留白、间距与编号字号" data-i18n-title="layout.resetTitle" data-i18n="layout.reset">恢复默认</button>
             </div>
             <div class="slider-field">
-              <div class="slider-head"><label for="marginRange">画布留白</label><span class="num-unit"><input id="marginNum" type="number" min="0" max="500" step="1"><span>px</span></span></div>
+              <div class="slider-head"><label for="marginRange" data-i18n="layout.margin">画布留白</label><span class="num-unit"><input id="marginNum" type="number" min="0" max="500" step="1"><span>px</span></span></div>
               <input type="range" id="marginRange" min="0" max="120" step="1" value="14">
             </div>
             <div class="slider-field">
-              <div class="slider-head"><label for="panelGapRange">面板间隔</label><span class="num-unit"><input id="panelGapNum" type="number" min="0" max="500" step="1"><span>px</span></span></div>
+              <div class="slider-head"><label for="panelGapRange" data-i18n="layout.panelGap">面板间隔</label><span class="num-unit"><input id="panelGapNum" type="number" min="0" max="500" step="1"><span>px</span></span></div>
               <input type="range" id="panelGapRange" min="0" max="120" step="1" value="10">
             </div>
             <div class="slider-field">
-              <div class="slider-head"><label for="mainGapRange">主图与面板间距</label><span class="num-unit"><input id="mainGapNum" type="number" min="0" max="600" step="1"><span>px</span></span></div>
+              <div class="slider-head"><label for="mainGapRange" data-i18n="layout.mainGap">主图与面板间距</label><span class="num-unit"><input id="mainGapNum" type="number" min="0" max="600" step="1"><span>px</span></span></div>
               <input type="range" id="mainGapRange" min="0" max="160" step="1" value="18">
             </div>
           </section>
 
           <section class="sec">
             <div class="sec-head">
-              <h3>面板编号</h3>
-              <span class="sec-note">左上角角标</span>
+              <h3 data-i18n="layout.labels">面板编号</h3>
+              <span class="sec-note" data-i18n="layout.labelsNote">左上角角标</span>
             </div>
             <div class="select-row">
-              <label for="labelStyle">编号样式</label>
+              <label for="labelStyle" data-i18n="layout.labelStyle">编号样式</label>
               <span class="select-wrap">
                 <select id="labelStyle">
                   <option value="upper">A · B · C</option>
                   <option value="lower">a · b · c</option>
                   <option value="num">1 · 2 · 3</option>
-                  <option value="none">不显示编号</option>
+                  <option value="none" data-i18n="layout.labelNone">不显示编号</option>
                 </select>
               </span>
             </div>
             <div class="slider-field label-size-field" id="labelSizeWrap">
-              <div class="slider-head"><label for="labelSizeRange">编号字号</label><span class="num-unit"><input id="labelSizeNum" type="number" min="6" max="120" step="1"><span>px</span></span></div>
+              <div class="slider-head"><label for="labelSizeRange" data-i18n="layout.labelSize">编号字号</label><span class="num-unit"><input id="labelSizeNum" type="number" min="6" max="120" step="1"><span>px</span></span></div>
               <input type="range" id="labelSizeRange" min="6" max="100" step="1" value="18">
             </div>
           </section>
 
           <section class="sec">
             <div class="sec-head">
-              <h3>背景</h3>
-              <span class="sec-note">合成画布</span>
+              <h3 data-i18n="layout.bg">背景</h3>
+              <span class="sec-note" data-i18n="layout.bgNote">合成画布</span>
             </div>
-            <div class="seg" id="bgSeg" role="group" aria-label="合成画布背景">
-              <button type="button" data-bg="white" class="active">白色</button>
-              <button type="button" data-bg="transparent">透明</button>
+            <div class="seg" id="bgSeg" role="group" aria-label="合成画布背景" data-i18n-aria="layout.bgAria">
+              <button type="button" data-bg="white" class="active" data-i18n="layout.white">白色</button>
+              <button type="button" data-bg="transparent" data-i18n="layout.transparent">透明</button>
             </div>
-            <p class="hint-line">透明背景适合 PNG 直接插入论文排版；导出 JPG 时会自动使用白底。</p>
+            <p class="hint-line" data-i18n="layout.bgHint">透明背景适合 PNG 直接插入论文排版；导出 JPG 时会自动使用白底。</p>
           </section>
 
           <div class="summary-card">
-            <div class="summary-row"><span>主图尺寸</span><strong id="sumMain">—</strong></div>
-            <div class="summary-row"><span>合成输出（1×）</span><strong id="sumOut">—</strong></div>
-            <div class="summary-status" id="sumStatus">尚未添加放大区域。</div>
+            <div class="summary-row"><span data-i18n="layout.sumMain">主图尺寸</span><strong id="sumMain">—</strong></div>
+            <div class="summary-row"><span data-i18n="layout.sumOut">合成输出（1×）</span><strong id="sumOut">—</strong></div>
+            <div class="summary-status" id="sumStatus" data-i18n="layout.sumStatus">尚未添加放大区域。</div>
             <div class="summary-group" id="sumGroup" hidden></div>
           </div>
         </div>
@@ -991,17 +1013,17 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
     <div class="modal-head">
       <div>
         <div class="eyebrow">EXPORT FIGURE</div>
-        <h2 id="exportTitle">导出论文配图</h2>
-        <p id="exportSubtitle">主图、方框与放大面板将合成一张图片，所见即所得。</p>
+        <h2 id="exportTitle" data-i18n="exp.titleSingle">导出论文配图</h2>
+        <p id="exportSubtitle" data-i18n="exp.subtitleSingle">主图、方框与放大面板将合成一张图片，所见即所得。</p>
       </div>
-      <button class="modal-close" id="exportClose" type="button" aria-label="关闭导出弹窗">
+      <button class="modal-close" id="exportClose" type="button" aria-label="关闭导出弹窗" data-i18n-aria="exp.closeAria">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <div class="modal-body">
       <div class="export-preview-panel">
-        <div class="ep-head"><span>合成预览</span><span id="expPanelCount">3 个放大面板</span></div>
-        <div class="ep-stage"><canvas id="exportPreview" aria-label="导出效果预览"></canvas></div>
+        <div class="ep-head"><span data-i18n="exp.preview">合成预览</span><span id="expPanelCount">3 个放大面板</span></div>
+        <div class="ep-stage"><canvas id="exportPreview" aria-label="导出效果预览" data-i18n-aria="exp.previewAria"></canvas></div>
         <div class="ep-meta">
           <strong id="expDims">—</strong>
           <span id="expPrint">—</span>
@@ -1009,20 +1031,20 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
       </div>
       <div class="export-fields">
         <div class="x-field" id="expScopeField" hidden>
-          <div class="x-label">导出范围 <small id="expScopeHint">同组图片共用同一套提取框与版面</small></div>
-          <div class="seg" id="expScopeSeg" role="group" aria-label="导出范围">
-            <button type="button" data-scope="single">当前图片</button>
-            <button type="button" data-scope="all" class="active">同组全部 <span id="expScopeCount">3</span> 张（ZIP）</button>
+          <div class="x-label"><span data-i18n="exp.scope">导出范围</span> <small id="expScopeHint" data-i18n="exp.scopeHintIdle">同组图片共用同一套提取框与版面</small></div>
+          <div class="seg" id="expScopeSeg" role="group" aria-label="导出范围" data-i18n-aria="exp.scopeAria">
+            <button type="button" data-scope="single" data-i18n="exp.scopeSingle">当前图片</button>
+            <button type="button" data-scope="all" class="active"><span data-i18n="exp.scopeAllPre">同组全部</span> <span id="expScopeCount">3</span> <span data-i18n="exp.scopeAllPost">张（ZIP）</span></button>
           </div>
         </div>
         <div class="x-field">
-          <label class="x-label" for="exportFilename"><span id="expNameLabel">文件名</span> <small id="expNameHint">保存时自动追加扩展名</small></label>
-          <input class="text-input" id="exportFilename" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="例如：图2-3_局部放大">
+          <label class="x-label" for="exportFilename"><span id="expNameLabel" data-i18n="exp.nameLabelSingle">文件名</span> <small id="expNameHint" data-i18n="exp.nameHintSingle">保存时自动追加扩展名</small></label>
+          <input class="text-input" id="exportFilename" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="例如：图2-3_局部放大" data-i18n-placeholder="exp.filenamePlaceholder">
         </div>
         <div class="x-row">
           <div class="x-field">
-            <div class="x-label">导出倍率 <small id="expScaleSize">1200 × 1141</small></div>
-            <div class="seg" id="expScaleSeg" role="group" aria-label="导出倍率">
+            <div class="x-label"><span data-i18n="exp.scale">导出倍率</span> <small id="expScaleSize">1200 × 1141</small></div>
+            <div class="seg" id="expScaleSeg" role="group" aria-label="导出倍率" data-i18n-aria="exp.scale">
               <button type="button" data-scale="1" class="active">1×</button>
               <button type="button" data-scale="2">2×</button>
               <button type="button" data-scale="3">3×</button>
@@ -1030,31 +1052,31 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
             </div>
           </div>
           <div class="x-field">
-            <div class="x-label">图像格式</div>
-            <div class="seg" id="expFormatSeg" role="group" aria-label="图像格式">
-              <button type="button" data-format="png" class="active">PNG 无损</button>
-              <button type="button" data-format="jpg">JPG</button>
+            <div class="x-label" data-i18n="exp.format">图像格式</div>
+            <div class="seg" id="expFormatSeg" role="group" aria-label="图像格式" data-i18n-aria="exp.formatAria">
+              <button type="button" data-format="png" class="active" data-i18n="exp.png">PNG 无损</button>
+              <button type="button" data-format="jpg" data-i18n="exp.jpg">JPG</button>
             </div>
           </div>
         </div>
         <div class="x-row">
           <div class="x-field">
-            <label class="x-label" for="exportDpi">分辨率标记 <small>写入文件元数据</small></label>
+            <label class="x-label" for="exportDpi"><span data-i18n="exp.dpi">分辨率标记</span> <small data-i18n="exp.dpiNote">写入文件元数据</small></label>
             <select id="exportDpi">
-              <option value="150">150 DPI · 屏幕与初稿</option>
-              <option value="300" selected>300 DPI · 期刊常用</option>
-              <option value="600">600 DPI · 高精度印刷</option>
+              <option value="150" data-i18n="exp.dpi150">150 DPI · 屏幕与初稿</option>
+              <option value="300" selected data-i18n="exp.dpi300">300 DPI · 期刊常用</option>
+              <option value="600" data-i18n="exp.dpi600">600 DPI · 高精度印刷</option>
             </select>
           </div>
           <div class="x-field">
-            <div class="x-label">背景</div>
-            <div class="seg" id="expBgSeg" role="group" aria-label="导出背景">
-              <button type="button" data-bg="white" class="active">白色</button>
-              <button type="button" data-bg="transparent">透明</button>
+            <div class="x-label" data-i18n="exp.bg">背景</div>
+            <div class="seg" id="expBgSeg" role="group" aria-label="导出背景" data-i18n-aria="exp.bgAria">
+              <button type="button" data-bg="white" class="active" data-i18n="layout.white">白色</button>
+              <button type="button" data-bg="transparent" data-i18n="layout.transparent">透明</button>
             </div>
           </div>
         </div>
-        <p class="x-note" id="expNote">1× 按原图像素直接导出，放大面板由源图局部放大。PNG 将写入 pHYs 分辨率信息，JPG 将写入 JFIF 密度信息。</p>
+        <p class="x-note" id="expNote" data-i18n="exp.note">1× 按原图像素直接导出，放大面板由源图局部放大。PNG 将写入 pHYs 分辨率信息，JPG 将写入 JFIF 密度信息。</p>
         <div class="exp-error" id="expError" hidden>
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2v.4"/></svg>
           <span id="expErrorText"></span>
@@ -1064,13 +1086,13 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
     <div class="modal-foot">
       <div class="modal-foot-hint">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.4c0 4.2-2.8 7.4-7 9.1-4.2-1.7-7-4.9-7-9.1V6z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg>
-        图像在本地浏览器中生成，不会上传到任何服务器
+        <span data-i18n="exp.localHint">图像在本地浏览器中生成，不会上传到任何服务器</span>
       </div>
       <div class="modal-foot-actions">
-        <button class="btn btn-ghost" id="exportCancel" type="button">取消</button>
+        <button class="btn btn-ghost" id="exportCancel" type="button" data-i18n="exp.cancel">取消</button>
         <button class="btn btn-primary" id="exportConfirm" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11.5m0 0 4.2-4.2M12 15.5l-4.2-4.2"/><path d="M4 16v2.2A1.8 1.8 0 0 0 5.8 20h12.4a1.8 1.8 0 0 0 1.8-1.8V16"/></svg>
-          <span id="exportConfirmLabel">导出 PNG</span>
+          <span id="exportConfirmLabel" data-i18n="exp.confirm">导出 PNG</span>
         </button>
       </div>
     </div>
@@ -1098,15 +1120,753 @@ const MAX_EXPORT_AREA = 64e6;
 const SANS_STACK = '"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif';
 const MONO_STACK = '"Cascadia Mono","Consolas","Courier New",monospace';
 
+/* --------------------------------------------------------------------- */
+/*  Interface language (Simplified Chinese / English)                     */
+/* --------------------------------------------------------------------- */
+const LANG_KEY = 'insetlab.lang';
+let lang = 'zh';
+
+const I18N = {
+  zh: {
+    'meta.title': 'InsetLab · 论文局部放大图',
+    'meta.description': 'InsetLab 是一个零依赖、纯本地运行的论文局部放大图制作工具：框选区域、实时放大、同组对比图共享配置，一键导出带 DPI 元数据的 PNG/JPG 或批量 ZIP。',
+    'meta.ogTitle': 'InsetLab · 论文局部放大图',
+    'meta.ogDescription': '零依赖、纯本地的论文局部放大图工具。一次调整，整组对比图同步套用；支持 300/600 DPI 的 PNG/JPG 与批量 ZIP 导出。',
+
+    'brand.sub': '论文局部放大图',
+    'top.docTitle': '当前预览的图片',
+    'top.undo': '撤销 (Ctrl+Z)',
+    'top.undoAria': '撤销',
+    'top.redo': '重做 (Ctrl+Shift+Z)',
+    'top.redoAria': '重做',
+    'top.import': '导入图片',
+    'top.importTitle': '导入新的一组图片（可多选，Ctrl+O）',
+    'top.export': '导出图像',
+    'top.exportTitle': '导出合成图 (Ctrl+S)',
+
+    'left.asideAria': '同组图片与放大区域',
+    'left.groupTitle': '同组图片',
+    'left.groupAddTitle': '添加同组图片（可多选，自动套用当前提取框与版面）',
+    'left.groupAddAria': '添加同组图片',
+    'left.groupListAria': '同组图片列表',
+    'left.regionTitle': '放大区域',
+    'left.regionAddTitle': '在画面中心新增一个放大区域',
+    'left.regionAddAria': '新增放大区域',
+    'left.emptyTitle': '还没有放大区域',
+    'left.emptyDesc': '在中间主图上单击任意位置，或按住拖拽框出一块区域，放大面板会立即生成。',
+    'left.emptyBtn': '在中心新增区域',
+    'left.tip1Key': '单击',
+    'left.tip1': '在主图空白处新建放大框',
+    'left.tip2Key': '拖拽',
+    'left.tip2': '在主图空白处框选区域',
+    'left.tip3Key': 'Ctrl 滚轮',
+    'left.tip3': '缩放合成预览视图',
+    'left.tip4Key': '方向键',
+    'left.tip4': '微调位置（Shift 加速）',
+    'left.tip5Key': 'Ctrl Z',
+    'left.tip5': '撤销上一步操作',
+
+    'vp.areaAria': '合成预览与编辑区',
+    'vp.title': '合成预览',
+    'vp.hint': '在主图上单击或拖拽，创建第一个放大区域',
+    'vp.zoomGroupAria': '预览视图缩放',
+    'vp.zoomOutTitle': '缩小视图 (-)',
+    'vp.zoomOutAria': '缩小视图',
+    'vp.zoomReadoutTitle': '当前预览缩放比例',
+    'vp.zoomInTitle': '放大视图 (+)',
+    'vp.zoomInAria': '放大视图',
+    'vp.fitTitle': '适应窗口 (0)',
+    'vp.fit': '适应',
+    'vp.canvasAria': '论文配图合成预览画布',
+
+    'status.main': '主图',
+    'status.output': '合成输出',
+    'status.regions': '区域',
+    'status.set': '同组',
+    'status.localTitle': '所有计算均在浏览器本地完成',
+    'status.local': '本地处理 · 图片不会上传',
+
+    'drop.title': '松开鼠标，导入图片',
+    'drop.desc': '可一次拖入多张组成对比组；支持 PNG、JPG、WebP，也可 Ctrl+V 粘贴',
+
+    'tabs.roi': '区域属性',
+    'tabs.layout': '版面与输出',
+    'right.asideAria': '属性与版面设置',
+    'prop.swatchAria': '框线颜色',
+
+    'empty.title': '未选中放大区域',
+    'empty.desc': '在主图中单击或拖拽创建放大框，或在左侧列表、下方放大面板中选择已有区域，即可精确调整外观与倍数。',
+    'empty.regions': '放大区域',
+    'empty.size': '合成尺寸',
+
+    'prop.x': 'X 坐标',
+    'prop.xAria': '方框左边界 X 坐标',
+    'prop.y': 'Y 坐标',
+    'prop.yAria': '方框上边界 Y 坐标',
+    'prop.w': '宽度',
+    'prop.wAria': '方框宽度',
+    'prop.h': '高度',
+    'prop.hAria': '方框高度',
+    'prop.upTitle': '上移图层顺序',
+    'prop.upAria': '上移',
+    'prop.downTitle': '下移图层顺序',
+    'prop.downAria': '下移',
+    'prop.dupTitle': '复制区域 (Ctrl+D)',
+    'prop.dupAria': '复制区域',
+    'prop.delTitle': '删除区域 (Delete)',
+    'prop.delAria': '删除区域',
+    'sec.pos': '位置与尺寸',
+    'sec.posNote': '原图像素',
+    'sec.stroke': '框线样式',
+    'prop.stroke': '线条粗细',
+    'prop.strokeAria': '线条粗细',
+    'prop.strokeRangeAria': '线条粗细滑块',
+    'sec.zoom': '局部放大',
+    'prop.panelDims': '面板 —',
+    'prop.zoomMinusTitle': '减小 0.1×',
+    'prop.zoomMinusAria': '减小放大倍数',
+    'prop.zoomPlusTitle': '增大 0.1×',
+    'prop.zoomPlusAria': '增大放大倍数',
+    'prop.zoomAria': '放大倍数',
+    'prop.zoomRangeAria': '放大倍数滑块',
+    'prop.syncZoom': '同步至全部',
+    'prop.syncZoomTitle': '把当前倍数应用到全部放大区域',
+    'prop.fillWidth': '铺满主图宽度',
+    'prop.fillHeight': '铺满主图高度',
+    'prop.fillTitleW': '自动计算统一倍数，让放大面板恰好铺满主图宽度',
+    'prop.fillTitleH': '自动计算统一倍数，让放大面板恰好铺满主图高度',
+    'prop.zoomHint': '放大面板直接取自方框内的原始像素，面板边长 = 方框边长 × 放大倍数。',
+    'prop.footHint': '方向键微调 1 px · Shift + 方向键微调 10 px',
+
+    'layout.pos': '面板位置',
+    'layout.posNote': '自动居中对齐',
+    'layout.bottom': '下方横排',
+    'layout.bottomDesc': '主图在上，面板并排于下方',
+    'layout.right': '右侧竖排',
+    'layout.rightDesc': '主图在左，面板竖排于右侧',
+    'layout.canvas': '画布与间距',
+    'layout.reset': '恢复默认',
+    'layout.resetTitle': '恢复当前图片的默认留白、间距与编号字号',
+    'layout.margin': '画布留白',
+    'layout.panelGap': '面板间隔',
+    'layout.mainGap': '主图与面板间距',
+    'layout.labels': '面板编号',
+    'layout.labelsNote': '左上角角标',
+    'layout.labelStyle': '编号样式',
+    'layout.labelNone': '不显示编号',
+    'layout.labelSize': '编号字号',
+    'layout.bg': '背景',
+    'layout.bgNote': '合成画布',
+    'layout.bgAria': '合成画布背景',
+    'layout.white': '白色',
+    'layout.transparent': '透明',
+    'layout.bgHint': '透明背景适合 PNG 直接插入论文排版；导出 JPG 时会自动使用白底。',
+    'layout.sumMain': '主图尺寸',
+    'layout.sumOut': '合成输出（1×）',
+    'layout.sumStatus': '尚未添加放大区域。',
+
+    'axis.width': '宽度',
+    'axis.height': '高度',
+    'axis.shortW': '宽',
+    'axis.shortH': '高',
+    'roi.name': '局部放大 {n}',
+    'roi.center': '中心 {x}, {y} px',
+    'roi.panelDims': '面板 {w} × {h} px',
+    'roi.fillWidth': '铺满主图宽度',
+    'roi.fillHeight': '铺满主图高度',
+    'roi.fillTitleW': '自动计算统一倍数，让放大面板恰好铺满主图宽度',
+    'roi.fillTitleH': '自动计算统一倍数，让放大面板恰好铺满主图高度',
+
+    'sum.empty': '尚未添加放大区域，当前仅导出主图。',
+    'sum.base': '{n} 个面板 · 总{axis} {span} px',
+    'sum.filled': '{base}，已铺满主图{axis}。',
+    'sum.narrow': '{base}，较主图{axis}窄 {diff} px，可在「区域属性」中提高倍数。',
+    'sum.overflowW': '{base}，超出主图宽度 {diff} px，合成画布已自动扩宽。',
+    'sum.overflowH': '{base}，超出主图高度 {diff} px，合成画布已自动扩高。',
+    'sum.group': '同组 {n} 张共用此版面：切换图片时，提取框、线宽、字号与留白会按各自分辨率等比映射。',
+
+    'hint.empty': '在主图上单击或拖拽，创建第一个放大区域',
+    'hint.selected': '拖动方框移动 · 拖动控制点缩放 · Delete 删除',
+    'hint.idle': '点击方框或下方放大面板进行编辑；在空白处单击或拖拽可新建区域',
+
+    'common.untitled': '未命名',
+    'common.untitledImage': '未命名图片',
+    'common.image': '图片',
+    'common.regionsCount': '{n} 个',
+    'common.imageCount': '{n} 张',
+    'sample.name': '示例标板',
+    'sample.subtitle': '局部放大测试标板  ·  1200 × 800 px  ·  程序化生成示例',
+
+    'export.suffix': '_局部放大',
+    'export.batchName': '{first}_等{total}张_局部放大',
+    'export.zipFallback': '局部放大组图',
+
+    'color.vermilion': '朱红',
+    'color.orange': '橙',
+    'color.amber': '琥珀',
+    'color.pine': '松绿',
+    'color.cobalt': '钴蓝',
+    'color.purple': '紫',
+    'color.magenta': '品红',
+    'color.ink': '墨黑',
+    'swatch.custom': '自定义颜色（系统取色器）',
+    'swatch.customAria': '自定义框线颜色',
+
+    'group.currentPrefix': '当前 · ',
+    'group.mapped': ' · 映射 {z}×',
+    'group.titleRef': '（基准尺寸）',
+    'group.titleMapped': '（相对首图 {z}×，提取框与版面按比例映射）',
+    'group.titleClick': ' · 点击切换预览',
+    'group.removeTitle': '移出同组',
+    'group.removeAria': '移出同组 {name}',
+    'group.hintMulti': '全组共用提取框与版面；切换图片只换预览图。',
+    'group.hintSingle': '添加同组图片，当前提取框与版面自动套用到全部。',
+
+    'chrome.docTitleMulti': '当前预览图片（第 {i} / {n} 张）；提取框与版面为全组共用',
+    'chrome.docTitleSingle': '当前预览的图片',
+    'chrome.syncBadge': '同组同步 · {n} 张',
+    'chrome.exportBatch': '批量导出',
+    'chrome.exportSingle': '导出图像',
+    'chrome.exportBatchTitle': '导出同组 {n} 张配图（逐张合成并打包为 ZIP，Ctrl+S）',
+    'chrome.exportSingleTitle': '导出合成图 (Ctrl+S)',
+
+    'toast.chooseImages': '请选择图片文件（PNG / JPG / WebP / BMP 等）',
+    'toast.loading': '图片正在载入，请稍候…',
+    'toast.readFailedGroup': '图片读取失败，请换一组图片重试',
+    'toast.groupLoaded': '已载入同组 {n} 张图片{note} · 调整一次即可套用全部',
+    'toast.groupLoadedNote': '（分辨率不同，提取框与版面将按比例映射）',
+    'toast.loadedSingle': '已载入 {name} · {w} × {h} px{failed}',
+    'toast.failedFiles': '，{n} 个文件读取失败',
+    'toast.readFailedFew': '图片读取失败，请换几张图片重试',
+    'toast.addedOne': '已添加 {n} 张同组图片，当前提取框与版面自动适用{note}{failed}',
+    'toast.addedMany': '已添加 {n} 张同组图片，当前提取框与版面自动适用{note}{failed}',
+    'toast.addedNote': '；分辨率不同，提取框与版面按比例映射',
+    'toast.addedFailed': '（{n} 个文件失败）',
+    'toast.removed': '已移出同组：{name}',
+    'toast.deleted': '已删除该放大区域，可按 Ctrl+Z 撤销',
+    'toast.synced': '已将 {z}× 同步至全部 {n} 个区域',
+    'toast.fillImpossible': '当前间距过大或方框过宽，无法在 1× 以上铺满，请先减小间距或区域尺寸',
+    'toast.fillDoneW': '已统一放大至 {z}×，面板已铺满主图宽度',
+    'toast.fillDoneH': '已统一放大至 {z}×，面板已铺满主图高度',
+    'toast.fillMax': '已统一放大至最大倍数 {max}×，面板仍未完全铺满',
+    'toast.resetLayout': '已恢复当前图片的默认留白、间距与编号字号',
+    'toast.dropNoImage': '未检测到图片文件，请拖入 PNG / JPG / WebP 等图片',
+    'toast.exported': '已导出 {file} · {w} × {h} px · {dpi} DPI',
+    'toast.batchExported': '已导出同组 {n} 张配图 · {zip}.zip · {dpi} DPI',
+
+    'exp.titleSingle': '导出论文配图',
+    'exp.titleBatch': '批量导出论文配图',
+    'exp.subtitleSingle': '主图、方框与放大面板将合成一张图片，所见即所得。',
+    'exp.subtitleBatch': '同组 {n} 张图片共用同一套提取框与版面，将逐张按各自分辨率合成后打包为 ZIP 下载。',
+    'exp.closeAria': '关闭导出弹窗',
+    'exp.preview': '合成预览',
+    'exp.previewAria': '导出效果预览',
+    'exp.scope': '导出范围',
+    'exp.scopeAria': '导出范围',
+    'exp.scopeHintIdle': '同组图片共用同一套提取框与版面',
+    'exp.scopeHint': '当前预览：{name}',
+    'exp.scopeSingle': '当前图片',
+    'exp.scopeAllPre': '同组全部',
+    'exp.scopeAllPost': '张（ZIP）',
+    'exp.nameLabelSingle': '文件名',
+    'exp.nameLabelBatch': '压缩包名称',
+    'exp.nameHintSingle': '保存时自动追加扩展名',
+    'exp.nameHintBatch': 'ZIP 内按「原文件名{suffix}」命名',
+    'exp.filenamePlaceholder': '例如：图2-3_局部放大',
+    'exp.scale': '导出倍率',
+    'exp.format': '图像格式',
+    'exp.formatAria': '图像格式',
+    'exp.png': 'PNG 无损',
+    'exp.jpg': 'JPG',
+    'exp.dpi': '分辨率标记',
+    'exp.dpiNote': '写入文件元数据',
+    'exp.dpi150': '150 DPI · 屏幕与初稿',
+    'exp.dpi300': '300 DPI · 期刊常用',
+    'exp.dpi600': '600 DPI · 高精度印刷',
+    'exp.bg': '背景',
+    'exp.bgAria': '导出背景',
+    'exp.note': '1× 按原图像素直接导出，放大面板由源图局部放大。PNG 将写入 pHYs 分辨率信息，JPG 将写入 JFIF 密度信息。',
+    'exp.localHint': '图像在本地浏览器中生成，不会上传到任何服务器',
+    'exp.cancel': '取消',
+    'exp.confirm': '导出 PNG',
+    'exp.panelOne': '1 个放大面板',
+    'exp.panelMany': '{n} 个放大面板',
+    'exp.mainOnly': '仅主图',
+    'exp.maxDims': '最大 {w} × {h}',
+    'exp.previewOf': '预览：{name}',
+    'exp.batchDimsSame': '共 {n} 张 · 每张 {w} × {h} px',
+    'exp.batchDimsMax': '共 {n} 张 · 最大 {w} × {h} px',
+    'exp.bgJpg': '白底 JPG',
+    'exp.bgTransparent': '透明背景',
+    'exp.bgPng': '白底 PNG',
+    'exp.print': '按 {dpi} DPI 打印约 {w} × {h} cm{per} · {bg}',
+    'exp.perEach': ' / 张',
+    'exp.noteBatch': '同组 {n} 张逐张合成，提取框与版面完全一致，ZIP 内按各自原文件名保存。',
+    'exp.noteScale': '{s}× 导出会对整张合成图整体重采样，主图细节仍由原图分辨率决定。',
+    'exp.note1xEmpty': '1× 按原图像素直接导出；尚未添加放大区域，仅保留主图与画布留白。',
+    'exp.note1x': '1× 按原图像素直接导出，放大面板由源图局部放大。',
+    'exp.notePngTransparent': '透明背景 PNG，适合直接插入论文排版；已写入 pHYs 分辨率信息。',
+    'exp.notePng': '无损 PNG，已写入 pHYs 分辨率信息。',
+    'exp.noteJpg': 'JPG 不支持透明背景，已固定使用白底，并写入 JFIF 密度信息（质量 95）。',
+    'exp.confirmBatch': '导出 {n} 张 · ZIP',
+    'exp.confirmSingle': '导出 {fmt}',
+    'exp.compositing': '正在合成…',
+    'exp.compositingN': '正在合成 {i} / {n}…',
+
+    'err.batchItem': '「{name}」输出尺寸 {w} × {h} px 超出浏览器安全范围，请降低导出倍率、缩小留白或减少面板。',
+    'err.batchTotal': '同组 {n} 张按当前倍率合计约 {yi} 亿像素，打包文件过大，请降低导出倍率后重试。',
+    'err.single': '输出尺寸 {w} × {h} px 超出浏览器安全范围，请降低导出倍率、缩小留白或减少面板。',
+    'err.noCanvas': '浏览器无法创建导出画布',
+    'err.encode': '图片编码失败，可能超出浏览器内存限制，请尝试降低导出倍率',
+    'err.encodeItem': '「{name}」编码失败，可能超出浏览器内存限制，请降低导出倍率',
+    'err.exportFailed': '导出失败：{msg}',
+    'err.batchFailed': '批量导出失败：{msg}',
+    'err.retryLower': '请降低导出倍率后重试',
+    'err.invalidDims': '图片尺寸无效',
+    'err.decode': '图片解码失败'
+  },
+  en: {
+    'meta.title': 'InsetLab · Zoomed Inset Figures for Papers',
+    'meta.description': 'InsetLab is a zero-dependency, fully local browser tool for publication-ready zoomed inset figures: draw regions, magnify in real time, share one layout across a comparison set, and export DPI-tagged PNG/JPG or a batch ZIP.',
+    'meta.ogTitle': 'InsetLab · Zoomed Inset Figures for Papers',
+    'meta.ogDescription': 'Zero-dependency, local-first zoomed inset figures for papers. Tune once and apply to an entire comparison set; export 300/600 DPI PNG/JPG or a batch ZIP.',
+
+    'brand.sub': 'Zoomed Insets for Papers',
+    'top.docTitle': 'Image currently in preview',
+    'top.undo': 'Undo (Ctrl+Z)',
+    'top.undoAria': 'Undo',
+    'top.redo': 'Redo (Ctrl+Shift+Z)',
+    'top.redoAria': 'Redo',
+    'top.import': 'Import',
+    'top.importTitle': 'Import a new image set (multi-select, Ctrl+O)',
+    'top.export': 'Export',
+    'top.exportTitle': 'Export composite (Ctrl+S)',
+
+    'left.asideAria': 'Comparison set and zoom regions',
+    'left.groupTitle': 'Image Set',
+    'left.groupAddTitle': 'Add images to this set (multi-select; applies the current boxes and layout)',
+    'left.groupAddAria': 'Add images to set',
+    'left.groupListAria': 'Image set list',
+    'left.regionTitle': 'Zoom Regions',
+    'left.regionAddTitle': 'Add a zoom region at the center of the image',
+    'left.regionAddAria': 'Add zoom region',
+    'left.emptyTitle': 'No zoom regions yet',
+    'left.emptyDesc': 'Click anywhere on the main image, or drag to draw a region — the zoomed panel appears instantly.',
+    'left.emptyBtn': 'Add at Center',
+    'left.tip1Key': 'Click',
+    'left.tip1': 'Create a zoom box on empty canvas',
+    'left.tip2Key': 'Drag',
+    'left.tip2': 'Draw a region of any size',
+    'left.tip3Key': 'Ctrl+Wheel',
+    'left.tip3': 'Zoom the preview view',
+    'left.tip4Key': 'Arrows',
+    'left.tip4': 'Nudge 1 px (Shift: 10 px)',
+    'left.tip5Key': 'Ctrl Z',
+    'left.tip5': 'Undo the last change',
+
+    'vp.areaAria': 'Composite preview and editing area',
+    'vp.title': 'Composite Preview',
+    'vp.hint': 'Click or drag on the main image to create your first zoom region',
+    'vp.zoomGroupAria': 'Preview view zoom',
+    'vp.zoomOutTitle': 'Zoom out (-)',
+    'vp.zoomOutAria': 'Zoom out',
+    'vp.zoomReadoutTitle': 'Current preview zoom',
+    'vp.zoomInTitle': 'Zoom in (+)',
+    'vp.zoomInAria': 'Zoom in',
+    'vp.fitTitle': 'Fit to window (0)',
+    'vp.fit': 'Fit',
+    'vp.canvasAria': 'Composite figure preview canvas',
+
+    'status.main': 'Main',
+    'status.output': 'Output',
+    'status.regions': 'Regions',
+    'status.set': 'Set',
+    'status.localTitle': 'All processing happens locally in your browser',
+    'status.local': 'Local only · No uploads',
+
+    'drop.title': 'Drop to import images',
+    'drop.desc': 'Drop several images at once to build a comparison set. PNG, JPG and WebP supported; Ctrl+V also works.',
+
+    'tabs.roi': 'Region',
+    'tabs.layout': 'Layout & Output',
+    'right.asideAria': 'Region properties and layout settings',
+    'prop.swatchAria': 'Box color',
+
+    'empty.title': 'No region selected',
+    'empty.desc': 'Click or drag on the main image to create a zoom box, or pick an existing region from the list or a zoomed panel to fine-tune its style and magnification.',
+    'empty.regions': 'Zoom regions',
+    'empty.size': 'Output size',
+
+    'prop.x': 'X Position',
+    'prop.xAria': 'Box left X coordinate',
+    'prop.y': 'Y Position',
+    'prop.yAria': 'Box top Y coordinate',
+    'prop.w': 'Width',
+    'prop.wAria': 'Box width',
+    'prop.h': 'Height',
+    'prop.hAria': 'Box height',
+    'prop.upTitle': 'Move layer up',
+    'prop.upAria': 'Move up',
+    'prop.downTitle': 'Move layer down',
+    'prop.downAria': 'Move down',
+    'prop.dupTitle': 'Duplicate region (Ctrl+D)',
+    'prop.dupAria': 'Duplicate region',
+    'prop.delTitle': 'Delete region (Delete)',
+    'prop.delAria': 'Delete region',
+    'sec.pos': 'Position & Size',
+    'sec.posNote': 'Source pixels',
+    'sec.stroke': 'Box Style',
+    'prop.stroke': 'Stroke Width',
+    'prop.strokeAria': 'Stroke width',
+    'prop.strokeRangeAria': 'Stroke width slider',
+    'sec.zoom': 'Magnification',
+    'prop.panelDims': 'Panel —',
+    'prop.zoomMinusTitle': 'Decrease by 0.1×',
+    'prop.zoomMinusAria': 'Decrease magnification',
+    'prop.zoomPlusTitle': 'Increase by 0.1×',
+    'prop.zoomPlusAria': 'Increase magnification',
+    'prop.zoomAria': 'Magnification',
+    'prop.zoomRangeAria': 'Magnification slider',
+    'prop.syncZoom': 'Apply to All',
+    'prop.syncZoomTitle': 'Apply this magnification to every zoom region',
+    'prop.fillWidth': 'Fill Width',
+    'prop.fillHeight': 'Fill Height',
+    'prop.fillTitleW': 'Auto-calculate one magnification so the panels exactly fill the main image width',
+    'prop.fillTitleH': 'Auto-calculate one magnification so the panels exactly fill the main image height',
+    'prop.zoomHint': 'Each panel samples the original pixels inside its box: panel side = box side × magnification.',
+    'prop.footHint': 'Arrow keys nudge 1 px · Shift + arrows nudge 10 px',
+
+    'layout.pos': 'Panel Placement',
+    'layout.posNote': 'Auto-centered',
+    'layout.bottom': 'Below (Row)',
+    'layout.bottomDesc': 'Main image on top, panels in a row below',
+    'layout.right': 'Right (Column)',
+    'layout.rightDesc': 'Main image on left, panels stacked on the right',
+    'layout.canvas': 'Canvas & Spacing',
+    'layout.reset': 'Reset to Defaults',
+    'layout.resetTitle': 'Restore default margins, gaps and label size for this image',
+    'layout.margin': 'Canvas Margin',
+    'layout.panelGap': 'Panel Gap',
+    'layout.mainGap': 'Main-Panel Gap',
+    'layout.labels': 'Panel Labels',
+    'layout.labelsNote': 'Badge at top-left',
+    'layout.labelStyle': 'Label Style',
+    'layout.labelNone': 'No labels',
+    'layout.labelSize': 'Label Size',
+    'layout.bg': 'Background',
+    'layout.bgNote': 'Composite canvas',
+    'layout.bgAria': 'Composite canvas background',
+    'layout.white': 'White',
+    'layout.transparent': 'Transparent',
+    'layout.bgHint': 'Transparent backgrounds suit PNG figures placed in papers; JPG export always uses white.',
+    'layout.sumMain': 'Main image',
+    'layout.sumOut': 'Composite (1×)',
+    'layout.sumStatus': 'No zoom regions yet.',
+
+    'axis.width': 'width',
+    'axis.height': 'height',
+    'axis.shortW': 'W',
+    'axis.shortH': 'H',
+    'roi.name': 'Zoom {n}',
+    'roi.center': 'Center {x}, {y} px',
+    'roi.panelDims': 'Panel {w} × {h} px',
+    'roi.fillWidth': 'Fill Width',
+    'roi.fillHeight': 'Fill Height',
+    'roi.fillTitleW': 'Auto-calculate one magnification so the panels exactly fill the main image width',
+    'roi.fillTitleH': 'Auto-calculate one magnification so the panels exactly fill the main image height',
+
+    'sum.empty': 'No zoom regions yet; only the main image will be exported.',
+    'sum.base': '{n} panels · total {axis} {span} px',
+    'sum.filled': '{base}; exactly fills the main image {axis}.',
+    'sum.narrow': '{base}; {diff} px narrower than the main image {axis}. Increase magnification in Region.',
+    'sum.overflowW': '{base}; {diff} px wider than the main image. The canvas expanded automatically.',
+    'sum.overflowH': '{base}; {diff} px taller than the main image. The canvas expanded automatically.',
+    'sum.group': 'All {n} images share this layout: switching images scales boxes, stroke width, label size and margins to each resolution.',
+
+    'hint.empty': 'Click or drag on the main image to create your first zoom region',
+    'hint.selected': 'Drag to move · handles to resize · Delete to remove',
+    'hint.idle': 'Click a box or panel to edit; click or drag empty space to add a region',
+
+    'common.untitled': 'Untitled',
+    'common.untitledImage': 'Untitled image',
+    'common.image': 'image',
+    'common.regionsCount': '{n}',
+    'common.imageCount': '{n} images',
+    'sample.name': 'Demo Plate',
+    'sample.subtitle': 'Zoomed Inset Test Plate  ·  1200 × 800 px  ·  Procedurally generated',
+
+    'export.suffix': '_inset',
+    'export.batchName': '{first}_and_{more}_more_inset',
+    'export.zipFallback': 'zoomed_inset_set',
+
+    'color.vermilion': 'Vermilion',
+    'color.orange': 'Orange',
+    'color.amber': 'Amber',
+    'color.pine': 'Pine Green',
+    'color.cobalt': 'Cobalt Blue',
+    'color.purple': 'Purple',
+    'color.magenta': 'Magenta',
+    'color.ink': 'Ink Black',
+    'swatch.custom': 'Custom color (system picker)',
+    'swatch.customAria': 'Custom box color',
+
+    'group.currentPrefix': 'Current · ',
+    'group.mapped': ' · map {z}×',
+    'group.titleRef': ' (reference size)',
+    'group.titleMapped': ' (mapped at {z}× from the first image; boxes and layout scale proportionally)',
+    'group.titleClick': ' · Click to preview',
+    'group.removeTitle': 'Remove from set',
+    'group.removeAria': 'Remove {name} from set',
+    'group.hintMulti': 'All images share one set of boxes and layout; switching only changes the preview.',
+    'group.hintSingle': 'Add images to this set to apply the current boxes and layout to all of them.',
+
+    'chrome.docTitleMulti': 'Previewing image {i} of {n}; boxes and layout are shared by the whole set',
+    'chrome.docTitleSingle': 'Image currently in preview',
+    'chrome.syncBadge': 'Set sync · {n} images',
+    'chrome.exportBatch': 'Batch Export',
+    'chrome.exportSingle': 'Export',
+    'chrome.exportBatchTitle': 'Export all {n} images as a ZIP (Ctrl+S)',
+    'chrome.exportSingleTitle': 'Export composite (Ctrl+S)',
+
+    'toast.chooseImages': 'Please choose image files (PNG, JPG, WebP, BMP, etc.)',
+    'toast.loading': 'Images are still loading, please wait…',
+    'toast.readFailedGroup': 'Could not read the images. Please try another set.',
+    'toast.groupLoaded': 'Loaded {n} images into the set{note} · Adjust once to apply to all',
+    'toast.groupLoadedNote': ' (different resolutions: boxes and layout scale proportionally)',
+    'toast.loadedSingle': 'Loaded {name} · {w} × {h} px{failed}',
+    'toast.failedFiles': ' · Failed files: {n}',
+    'toast.readFailedFew': 'Could not read the images. Please try again.',
+    'toast.addedOne': 'Added 1 image to the set; the current boxes and layout apply automatically{note}{failed}',
+    'toast.addedMany': 'Added {n} images to the set; the current boxes and layout apply automatically{note}{failed}',
+    'toast.addedNote': '; different resolutions are mapped proportionally',
+    'toast.addedFailed': ' ({n} failed)',
+    'toast.removed': 'Removed from set: {name}',
+    'toast.deleted': 'Region deleted · press Ctrl+Z to undo',
+    'toast.synced': 'Applied {z}× to all {n} regions',
+    'toast.fillImpossible': 'Current gaps or boxes are too large to fill at 1× or more; reduce spacing or region size first.',
+    'toast.fillDoneW': 'Set all regions to {z}×; panels now fill the main image width',
+    'toast.fillDoneH': 'Set all regions to {z}×; panels now fill the main image height',
+    'toast.fillMax': 'Set all regions to the maximum {max}×, but the panels still do not completely fill the main image',
+    'toast.resetLayout': 'Restored default margins, gaps and label size for this image',
+    'toast.dropNoImage': 'No image files detected. Drop PNG, JPG or WebP images.',
+    'toast.exported': 'Exported {file} · {w} × {h} px · {dpi} DPI',
+    'toast.batchExported': 'Exported {n} images · {zip}.zip · {dpi} DPI',
+
+    'exp.titleSingle': 'Export Figure',
+    'exp.titleBatch': 'Batch Export Figures',
+    'exp.subtitleSingle': 'The main image, boxes and zoom panels are composited into one image — exactly as previewed.',
+    'exp.subtitleBatch': 'All {n} images share the same boxes and layout. Each is composited at its own resolution and packed into one ZIP download.',
+    'exp.closeAria': 'Close export dialog',
+    'exp.preview': 'Composite Preview',
+    'exp.previewAria': 'Export preview',
+    'exp.scope': 'Export Scope',
+    'exp.scopeAria': 'Export scope',
+    'exp.scopeHintIdle': 'All images in the set share the same boxes and layout',
+    'exp.scopeHint': 'Previewing: {name}',
+    'exp.scopeSingle': 'Current Image',
+    'exp.scopeAllPre': 'All',
+    'exp.scopeAllPost': 'in set (ZIP)',
+    'exp.nameLabelSingle': 'File Name',
+    'exp.nameLabelBatch': 'ZIP Name',
+    'exp.nameHintSingle': 'Extension is added automatically',
+    'exp.nameHintBatch': 'Entries named original-name{suffix}.png',
+    'exp.filenamePlaceholder': 'e.g. Fig2-3_inset',
+    'exp.scale': 'Export Scale',
+    'exp.format': 'Format',
+    'exp.formatAria': 'Image format',
+    'exp.png': 'PNG (lossless)',
+    'exp.jpg': 'JPG',
+    'exp.dpi': 'Resolution Tag',
+    'exp.dpiNote': 'Written to file metadata',
+    'exp.dpi150': '150 DPI · Screen & drafts',
+    'exp.dpi300': '300 DPI · Journal standard',
+    'exp.dpi600': '600 DPI · High-res print',
+    'exp.bg': 'Background',
+    'exp.bgAria': 'Export background',
+    'exp.note': '1× exports native pixels; zoom panels are enlarged from the source image. PNG gets pHYs resolution metadata, JPG gets JFIF density metadata.',
+    'exp.localHint': 'Images are generated locally in your browser and never uploaded',
+    'exp.cancel': 'Cancel',
+    'exp.confirm': 'Export PNG',
+    'exp.panelOne': '1 zoom panel',
+    'exp.panelMany': '{n} zoom panels',
+    'exp.mainOnly': 'Main image only',
+    'exp.maxDims': 'max {w} × {h}',
+    'exp.previewOf': 'Preview: {name}',
+    'exp.batchDimsSame': '{n} images · each {w} × {h} px',
+    'exp.batchDimsMax': '{n} images · max {w} × {h} px',
+    'exp.bgJpg': 'JPG, white background',
+    'exp.bgTransparent': 'transparent background',
+    'exp.bgPng': 'PNG, white background',
+    'exp.print': 'Prints at about {w} × {h} cm{per} at {dpi} DPI · {bg}',
+    'exp.perEach': ' each',
+    'exp.noteBatch': 'The {n} images are composited one by one with identical boxes and layout, then saved in the ZIP under their original names.',
+    'exp.noteScale': 'Exporting at {s}× resamples the whole composite; main-image detail is still limited by the source resolution.',
+    'exp.note1xEmpty': '1× exports native pixels; no zoom regions yet, so only the main image and margins are kept.',
+    'exp.note1x': '1× exports native pixels; zoom panels are enlarged from the source image.',
+    'exp.notePngTransparent': 'Transparent PNG, ready to place in a paper layout; pHYs resolution metadata included.',
+    'exp.notePng': 'Lossless PNG with pHYs resolution metadata.',
+    'exp.noteJpg': 'JPG does not support transparency, so a white background is used; JFIF density metadata included (quality 95).',
+    'exp.confirmBatch': 'Export {n} · ZIP',
+    'exp.confirmSingle': 'Export {fmt}',
+    'exp.compositing': 'Compositing…',
+    'exp.compositingN': 'Compositing {i} / {n}…',
+
+    'err.batchItem': '"{name}": output size {w} × {h} px exceeds the safe browser limit. Lower the export scale, reduce margins or use fewer panels.',
+    'err.batchTotal': 'The {n} images total about {mp} megapixels at this scale; the ZIP would be too large. Lower the export scale and try again.',
+    'err.single': 'Output size {w} × {h} px exceeds the safe browser limit. Lower the export scale, reduce margins or use fewer panels.',
+    'err.noCanvas': 'The browser could not create the export canvas',
+    'err.encode': 'Image encoding failed — the browser may be out of memory. Try a lower export scale.',
+    'err.encodeItem': '{name}: encoding failed — the browser may be out of memory. Try a lower export scale.',
+    'err.exportFailed': 'Export failed: {msg}',
+    'err.batchFailed': 'Batch export failed: {msg}',
+    'err.retryLower': 'Try a lower export scale and retry.',
+    'err.invalidDims': 'Invalid image dimensions',
+    'err.decode': 'Failed to decode image'
+  }
+};
+
+function tIn(l, key, vars) {
+  const pack = I18N[l] || I18N.zh;
+  let s = pack[key];
+  if (s == null) s = I18N.zh[key];
+  if (s == null) return key;
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
+  }
+  return s;
+}
+function t(key, vars) {
+  return tIn(lang, key, vars);
+}
+
+function readInitialLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q) {
+      const v = q.toLowerCase();
+      if (v === 'en' || v === 'en-us' || v === 'en-gb') return 'en';
+      if (v === 'zh' || v === 'zh-cn' || v === 'zh-hans') return 'zh';
+    }
+  } catch (err) { /* ignore */ }
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'zh' || saved === 'en') return saved;
+  } catch (err) { /* ignore */ }
+  return 'zh';
+}
+
+function applyStaticI18n() {
+  document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.title = t(n.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((n) => { n.placeholder = t(n.dataset.i18nPlaceholder); });
+}
+
+function applyMetaI18n() {
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', t('meta.description'));
+  const ogT = document.querySelector('meta[property="og:title"]');
+  if (ogT) ogT.setAttribute('content', t('meta.ogTitle'));
+  const ogD = document.querySelector('meta[property="og:description"]');
+  if (ogD) ogD.setAttribute('content', t('meta.ogDescription'));
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}
+
+function updateDocumentTitle() {
+  document.title = state.imgName ? ('InsetLab · ' + state.imgName) : t('meta.title');
+}
+
+function defaultSingleNameIn(l, m) {
+  const base = sanitizeBaseName(m && m.isSample ? tIn(l, 'sample.name') : (m ? m.name : '')) || tIn(l, 'common.image');
+  return base + tIn(l, 'export.suffix');
+}
+function defaultSingleName(m) {
+  return defaultSingleNameIn(lang, m);
+}
+function makeBatchNameIn(l, g) {
+  if (!g || !g.members || !g.members.length) return '';
+  const first = sanitizeBaseName(g.members[0].isSample ? tIn(l, 'sample.name') : g.members[0].name) || tIn(l, 'common.image');
+  const n = g.members.length;
+  if (n === 1) return first + tIn(l, 'export.suffix');
+  return tIn(l, 'export.batchName', { first: first, total: n, more: n - 1 });
+}
+function makeBatchName() {
+  return makeBatchNameIn(lang, state.group);
+}
+
+function applySwatchLang() {
+  if (!el.swatches) return;
+  el.swatches.querySelectorAll('.swatch[data-color]').forEach((btn) => {
+    const c = PALETTE.find((p) => p.hex === btn.dataset.color);
+    if (!c) return;
+    const label = t(c.nameKey) + ' ' + c.hex;
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+  });
+  const custom = el.swatches.querySelector('.swatch-custom');
+  if (custom) custom.title = t('swatch.custom');
+  if (el.colorPicker) el.colorPicker.setAttribute('aria-label', t('swatch.customAria'));
+}
+
+function syncLangUI() {
+  if (!el.langSeg) return;
+  el.langSeg.querySelectorAll('button[data-lang]').forEach((b) => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/* Switch the whole interface (static markup + generated copy + demo plate text).
+   prevLang is needed to recognise untouched default export names and translate them too. */
+function applyLanguage(prevLang) {
+  applyStaticI18n();
+  applyMetaI18n();
+  const g = state.group;
+  if (g) {
+    const oldSingle = defaultSingleNameIn(prevLang, activeMember());
+    const oldBatch = makeBatchNameIn(prevLang, g);
+    const sample = g.members.find((m) => m.isSample);
+    if (sample) {
+      sample.name = t('sample.name');
+      sample.img = createSampleTarget();
+      sample.thumb = makeThumb(sample.img, sample.w, sample.h);
+      if (activeMember() === sample) {
+        state.img = sample.img;
+        state.imgName = sample.name;
+      }
+    }
+    const newSingle = defaultSingleNameIn(lang, activeMember());
+    const newBatch = makeBatchNameIn(lang, g);
+    if (state.export.filename === oldSingle) state.export.filename = newSingle;
+    if (state.export.batchName === oldBatch) state.export.batchName = newBatch;
+  }
+  applySwatchLang();
+  groupListSig = '';
+  syncLangUI();
+  updateDocumentTitle();
+  renderAll();
+  if (exportOpen) syncExportModal();
+}
+
+function setLanguage(next) {
+  next = next === 'en' ? 'en' : 'zh';
+  if (next === lang) return;
+  const prev = lang;
+  lang = next;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (err) { /* ignore */ }
+  applyLanguage(prev);
+}
+
 const PALETTE = [
-  { hex: '#D9382C', name: '朱红' },
-  { hex: '#E8590C', name: '橙' },
-  { hex: '#DFA100', name: '琥珀' },
-  { hex: '#1B8A5A', name: '松绿' },
-  { hex: '#1F6FEB', name: '钴蓝' },
-  { hex: '#6D45C7', name: '紫' },
-  { hex: '#D63384', name: '品红' },
-  { hex: '#1F2328', name: '墨黑' }
+  { hex: '#D9382C', nameKey: 'color.vermilion' },
+  { hex: '#E8590C', nameKey: 'color.orange' },
+  { hex: '#DFA100', nameKey: 'color.amber' },
+  { hex: '#1B8A5A', nameKey: 'color.pine' },
+  { hex: '#1F6FEB', nameKey: 'color.cobalt' },
+  { hex: '#6D45C7', nameKey: 'color.purple' },
+  { hex: '#D63384', nameKey: 'color.magenta' },
+  { hex: '#1F2328', nameKey: 'color.ink' }
 ];
 
 function escapeHtml(s) {
@@ -1152,7 +1912,7 @@ function isEditableTarget(t) {
 const el = {};
 function cacheEls() {
   [
-    'docChip','docName','docDims','docGroup','undoBtn','redoBtn','importBtn','exportBtn','exportBtnLabel','exportBtnCount',
+    'docChip','docName','docDims','docGroup','undoBtn','redoBtn','importBtn','exportBtn','exportBtnLabel','exportBtnCount','langSeg',
     'addRoiBtn','roiCount','roiList','roiEmpty','addRoiEmpty','addGroupBtn','groupFileInput','groupCount','groupList','groupHint',
     'syncBadge','vpHint','zoomOutBtn','zoomReadout','zoomInBtn','fitBtn','canvasScroll','canvasPad','stage','statusMain','statusOut',
     'statusCount','statusGroupWrap','statusGroupSep','statusGroup','dropOverlay','toastStack','tabRoi','tabLayout','roiEmptyInspector',
@@ -1325,7 +2085,7 @@ function createSampleTarget() {
   g.fillText('Detail & Resolution', 56, 115);
   g.fillStyle = 'rgba(28,37,48,0.64)';
   g.font = '13px "Microsoft YaHei","PingFang SC",sans-serif';
-  g.fillText('局部放大测试标板  ·  1200 × 800 px  ·  程序化生成示例', 58, 145);
+  g.fillText(t('sample.subtitle'), 58, 145);
 
   /* ---------- Siemens star ---------- */
   const cx = 312, cy = 438, R = 186;
@@ -1591,14 +2351,14 @@ function readImageFromFile(file) {
     img.onload = () => {
       if (!img.naturalWidth || !img.naturalHeight) {
         URL.revokeObjectURL(url);
-        reject(new Error('图片尺寸无效'));
+        reject(new Error(t('err.invalidDims')));
         return;
       }
       resolve({ img: img, url: url });
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error('图片解码失败'));
+      reject(new Error(t('err.decode')));
     };
     img.src = url;
   });
@@ -1606,7 +2366,7 @@ function readImageFromFile(file) {
 async function fileToMember(file) {
   const r = await readImageFromFile(file);
   const w = r.img.naturalWidth, h = r.img.naturalHeight;
-  const name = sanitizeBaseName(file.name) || '未命名图片';
+  const name = sanitizeBaseName(file.name) || t('common.untitledImage');
   return {
     id: 'm' + (++groupSeq), name: name, img: r.img, w: w, h: h, isSample: false,
     objectUrl: r.url, thumb: makeThumb(r.img, w, h)
@@ -1624,13 +2384,7 @@ function revokeGroupUrls(g) {
 function activeMember() {
   return state.group ? state.group.members[state.group.activeIndex] : null;
 }
-function makeBatchName() {
-  const g = state.group;
-  if (!g || !g.members.length) return '';
-  if (g.members.length === 1) return (sanitizeBaseName(g.members[0].name) || '图片') + '_局部放大';
-  const first = sanitizeBaseName(g.members[0].name) || '图片';
-  return first + '_等' + g.members.length + '张_局部放大';
-}
+/* makeBatchName() / defaultSingleName() live with the language helpers above. */
 function settingsFromState() {
   return {
     layout: state.layout, bg: state.bg, labelStyle: state.labelStyle, labelSize: state.labelSize,
@@ -1799,7 +2553,7 @@ function loadMemberConfigToState(member) {
 function renderGroupList(force) {
   const g = state.group;
   if (!g) return;
-  const sig = g.members.map((m) => m.id).join(',') + '|' + g.activeIndex + '|' + g.members.length;
+  const sig = g.members.map((m) => m.id).join(',') + '|' + g.activeIndex + '|' + g.members.length + '|' + lang;
   if (!force && sig === groupListSig) return;
   groupListSig = sig;
   el.groupCount.textContent = String(g.members.length);
@@ -1807,18 +2561,16 @@ function renderGroupList(force) {
     const active = i === g.activeIndex;
     const isRef = m.w === g.refW && m.h === g.refH;
     const ratio = Math.sqrt((m.w / g.refW) * (m.h / g.refH));
-    let meta = (active ? '当前 · ' : '') + m.w + ' × ' + m.h + ' px';
-    if (!isRef && !active) meta += ' · 映射 ' + formatZoom(ratio) + '×';
-    const title = m.name + ' · ' + m.w + ' × ' + m.h + ' px' + (isRef ? '（基准尺寸）' : '（相对首图 ' + formatZoom(ratio) + '×，提取框与版面按比例映射）') + ' · 点击切换预览';
+    let meta = (active ? t('group.currentPrefix') : '') + m.w + ' × ' + m.h + ' px';
+    if (!isRef && !active) meta += t('group.mapped', { z: formatZoom(ratio) });
+    const title = m.name + ' · ' + m.w + ' × ' + m.h + ' px' + (isRef ? t('group.titleRef') : t('group.titleMapped', { z: formatZoom(ratio) })) + t('group.titleClick');
     return '<div class="group-item' + (active ? ' selected' : '') + '" data-idx="' + i + '" role="button" tabindex="0" title="' + escapeHtml(title) + '">' +
       '<img class="group-thumb" src="' + m.thumb + '" alt="" draggable="false">' +
       '<div class="group-info"><div class="group-name">' + escapeHtml(m.name) + '</div><div class="group-meta">' + escapeHtml(meta) + '</div></div>' +
-      (g.members.length > 1 ? '<button type="button" class="group-remove" data-act="remove" data-idx="' + i + '" title="移出同组" aria-label="移出同组 ' + escapeHtml(m.name) + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' : '') +
+      (g.members.length > 1 ? '<button type="button" class="group-remove" data-act="remove" data-idx="' + i + '" title="' + escapeHtml(t('group.removeTitle')) + '" aria-label="' + escapeHtml(t('group.removeAria', { name: m.name })) + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' : '') +
       '</div>';
   }).join('');
-  el.groupHint.textContent = g.members.length > 1
-    ? '全组共用提取框与版面；切换图片只换预览图。'
-    : '添加同组图片，当前提取框与版面自动套用到全部。';
+  el.groupHint.textContent = g.members.length > 1 ? t('group.hintMulti') : t('group.hintSingle');
 }
 
 function syncGroupChrome() {
@@ -1827,28 +2579,28 @@ function syncGroupChrome() {
   const n = g.members.length;
   const multi = n > 1;
   el.docChip.title = multi
-    ? '当前预览图片（第 ' + (g.activeIndex + 1) + ' / ' + n + ' 张）；提取框与版面为全组共用'
-    : '当前预览的图片';
+    ? t('chrome.docTitleMulti', { i: g.activeIndex + 1, n: n })
+    : t('chrome.docTitleSingle');
   el.docGroup.hidden = !multi;
   el.docGroup.textContent = (g.activeIndex + 1) + '/' + n;
   el.syncBadge.hidden = !multi;
-  el.syncBadge.textContent = '同组同步 · ' + n + ' 张';
+  el.syncBadge.textContent = t('chrome.syncBadge', { n: n });
   el.statusGroupWrap.hidden = !multi;
   el.statusGroupSep.hidden = !multi;
-  el.statusGroup.textContent = n + ' 张';
-  el.exportBtnLabel.textContent = multi ? '批量导出' : '导出图像';
+  el.statusGroup.textContent = t('common.imageCount', { n: n });
+  el.exportBtnLabel.textContent = multi ? t('chrome.exportBatch') : t('chrome.exportSingle');
   el.exportBtnCount.hidden = !multi;
   el.exportBtnCount.textContent = String(n);
   el.exportBtn.title = multi
-    ? '导出同组 ' + n + ' 张配图（逐张合成并打包为 ZIP，Ctrl+S）'
-    : '导出合成图 (Ctrl+S)';
+    ? t('chrome.exportBatchTitle', { n: n })
+    : t('chrome.exportSingleTitle');
 }
 
 function refreshGroupMeta() {
   const g = state.group;
   if (!g) return;
   const m = activeMember();
-  state.export.filename = (sanitizeBaseName(m.name) || '图片') + '_局部放大';
+  state.export.filename = defaultSingleName(m);
   state.export.batchName = makeBatchName();
   state.export.scope = g.members.length > 1 ? 'all' : 'single';
   groupListSig = '';
@@ -1879,16 +2631,16 @@ function createGroupFromMembers(members) {
   initHistory();
   resetViewFit();
   renderAll();
-  document.title = 'InsetLab · ' + state.imgName;
+  updateDocumentTitle();
 }
 
 async function loadGroupFromFiles(fileList) {
   const files = Array.from(fileList || []).filter(isImageFile);
   if (!files.length) {
-    toast('请选择图片文件（PNG / JPG / WebP / BMP 等）', 'warn');
+    toast(t('toast.chooseImages'), 'warn');
     return;
   }
-  if (groupBusy) { toast('图片正在载入，请稍候…', 'warn'); return; }
+  if (groupBusy) { toast(t('toast.loading'), 'warn'); return; }
   groupBusy = true;
   try {
     const members = [];
@@ -1897,16 +2649,19 @@ async function loadGroupFromFiles(fileList) {
       try { members.push(await fileToMember(f)); } catch (err) { failed++; }
     }
     if (!members.length) {
-      toast('图片读取失败，请换一组图片重试', 'error');
+      toast(t('toast.readFailedGroup'), 'error');
       return;
     }
     createGroupFromMembers(members);
     if (members.length > 1) {
       const sizes = new Set(members.map((m) => m.w + 'x' + m.h));
-      const note = sizes.size > 1 ? '（分辨率不同，提取框与版面将按比例映射）' : '';
-      toast('已载入同组 ' + members.length + ' 张图片' + note + ' · 调整一次即可套用全部');
+      const note = sizes.size > 1 ? t('toast.groupLoadedNote') : '';
+      toast(t('toast.groupLoaded', { n: members.length, note: note }));
     } else {
-      toast('已载入 ' + members[0].name + ' · ' + members[0].w + ' × ' + members[0].h + ' px' + (failed ? '，' + failed + ' 个文件读取失败' : ''));
+      toast(t('toast.loadedSingle', {
+        name: members[0].name, w: members[0].w, h: members[0].h,
+        failed: failed ? t('toast.failedFiles', { n: failed }) : ''
+      }));
     }
   } finally {
     groupBusy = false;
@@ -1916,7 +2671,7 @@ async function loadGroupFromFiles(fileList) {
 async function addFilesToGroup(fileList) {
   const files = Array.from(fileList || []).filter(isImageFile);
   if (!files.length) {
-    toast('请选择图片文件（PNG / JPG / WebP / BMP 等）', 'warn');
+    toast(t('toast.chooseImages'), 'warn');
     return;
   }
   if (!state.group) { loadGroupFromFiles(files); return; }
@@ -1925,7 +2680,7 @@ async function addFilesToGroup(fileList) {
     await loadGroupFromFiles(files);
     return;
   }
-  if (groupBusy) { toast('图片正在载入，请稍候…', 'warn'); return; }
+  if (groupBusy) { toast(t('toast.loading'), 'warn'); return; }
   groupBusy = true;
   try {
     syncCanonicalFromActive();
@@ -1936,7 +2691,7 @@ async function addFilesToGroup(fileList) {
       try { added.push(await fileToMember(f)); } catch (err) { failed++; }
     }
     if (!added.length) {
-      toast('图片读取失败，请换几张图片重试', 'error');
+      toast(t('toast.readFailedFew'), 'error');
       return;
     }
     g.members.push.apply(g.members, added);
@@ -1945,8 +2700,9 @@ async function addFilesToGroup(fileList) {
     groupListSig = '';
     renderAll();
     const sizes = new Set(g.members.map((m) => m.w + 'x' + m.h));
-    const note = sizes.size > 1 ? '；分辨率不同，提取框与版面按比例映射' : '';
-    toast('已添加 ' + added.length + ' 张同组图片，当前提取框与版面自动适用' + note + (failed ? '（' + failed + ' 个文件失败）' : ''));
+    const note = sizes.size > 1 ? t('toast.addedNote') : '';
+    const failedNote = failed ? t('toast.addedFailed', { n: failed }) : '';
+    toast(t(added.length === 1 ? 'toast.addedOne' : 'toast.addedMany', { n: added.length, note: note, failed: failedNote }));
   } finally {
     groupBusy = false;
   }
@@ -1965,11 +2721,11 @@ function switchGroupMember(idx) {
   state.imgName = m.name;
   state.isSample = !!m.isSample;
   loadMemberConfigToState(m);
-  state.export.filename = (sanitizeBaseName(m.name) || '图片') + '_局部放大';
+  state.export.filename = defaultSingleName(m);
   state.export.scope = g.members.length > 1 ? state.export.scope : 'single';
   resetViewFit();
   renderAll();
-  document.title = 'InsetLab · ' + state.imgName;
+  updateDocumentTitle();
 }
 
 function removeGroupMember(idx) {
@@ -1993,7 +2749,7 @@ function removeGroupMember(idx) {
     state.imgName = m.name;
     state.isSample = !!m.isSample;
     loadMemberConfigToState(m);
-    state.export.filename = (sanitizeBaseName(m.name) || '图片') + '_局部放大';
+    state.export.filename = defaultSingleName(m);
     resetViewFit();
   } else if (idx < g.activeIndex) {
     g.activeIndex--;
@@ -2002,14 +2758,14 @@ function removeGroupMember(idx) {
   state.export.scope = g.members.length > 1 ? (state.export.scope === 'single' ? 'single' : 'all') : 'single';
   groupListSig = '';
   renderAll();
-  document.title = 'InsetLab · ' + state.imgName;
-  toast('已移出同组：' + removed.name);
+  updateDocumentTitle();
+  toast(t('toast.removed', { name: removed.name }));
 }
 
 function loadSample() {
   const c = createSampleTarget();
   const member = {
-    id: 'm' + (++groupSeq), name: '示例标板', img: c, w: 1200, h: 800,
+    id: 'm' + (++groupSeq), name: t('sample.name'), img: c, w: 1200, h: 800,
     isSample: true, objectUrl: null, thumb: makeThumb(c, 1200, 800)
   };
   createGroupFromMembers([member]);
@@ -2025,8 +2781,8 @@ function loadSample() {
   state.newColor = '#D9382C';
   state.newStroke = 6;
   state.newZoom = fillZoom;
-  state.export.filename = '示例标板_局部放大';
-  state.export.batchName = '示例标板_局部放大';
+  state.export.filename = defaultSingleName(member);
+  state.export.batchName = makeBatchName();
   state.export.scope = 'single';
   state.rightTab = 'roi';
   state.group.initialDefaults = Object.assign({}, state.defaults);
@@ -2036,7 +2792,7 @@ function loadSample() {
   initHistory();
   resetViewFit();
   renderAll();
-  document.title = 'InsetLab · 示例标板';
+  updateDocumentTitle();
 }
 
 /* --------------------------------------------------------------------- */
@@ -2135,7 +2891,7 @@ function buildLayout(imgW, imgH, boxes, cfg, freeze) {
       cur += p.pw + gp;
     }
     L.rowW = rowW; L.rowH = rowH; L.rowTop = rowTop;
-    L.axisSpan = rowW; L.axisMax = W; L.axisLabel = '宽度'; L.axisShort = '宽';
+    L.axisSpan = rowW; L.axisMax = W; L.axisKind = 'width'; L.axisLabel = t('axis.width'); L.axisShort = t('axis.shortW');
   } else {
     const colH = L.panels.reduce((s, p) => s + band + p.ph, 0) + Math.max(0, n - 1) * gp;
     const colW = n ? Math.max.apply(null, L.panels.map((p) => p.pw)) : 0;
@@ -2152,7 +2908,7 @@ function buildLayout(imgW, imgH, boxes, cfg, freeze) {
       cur += band + p.ph + gp;
     }
     L.colW = colW; L.colH = colH;
-    L.axisSpan = colH; L.axisMax = H; L.axisLabel = '高度'; L.axisShort = '高';
+    L.axisSpan = colH; L.axisMax = H; L.axisKind = 'height'; L.axisLabel = t('axis.height'); L.axisShort = t('axis.shortH');
   }
   /* 拖拽期间冻结主图在合成画布中的位置，避免因面板尺寸变化触发重新居中，
      从而让方框边缘与控制点始终精确跟随指针。松手后再恢复自动居中。 */
@@ -2494,7 +3250,7 @@ function renderRoiList() {
     const on = b.id === state.selectedId;
     return '<button type="button" class="roi-item' + (on ? ' selected' : '') + '" data-id="' + escapeHtml(b.id) + '" style="--roi-color:' + b.color + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
       '<span class="roi-num" style="color:' + readableOn(b.color) + '">' + pad2(i + 1) + '</span>' +
-      '<span class="roi-main"><span class="roi-name">局部放大 ' + pad2(i + 1) + '</span>' +
+      '<span class="roi-main"><span class="roi-name">' + escapeHtml(t('roi.name', { n: pad2(i + 1) })) + '</span>' +
       '<span class="roi-meta">' + b.w + ' × ' + b.h + ' px · ' + formatZoom(b.zoom) + '×</span></span>' +
       '<svg class="roi-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>' +
       '</button>';
@@ -2520,7 +3276,7 @@ function setRightTab(tab) {
 
 function syncInspector() {
   const count = state.boxes.length;
-  el.emptyRoiCount.textContent = count + ' 个';
+  el.emptyRoiCount.textContent = t('common.regionsCount', { n: count });
   const L = state.layoutCache;
   el.emptyOutSize.textContent = L ? (L.compW + ' × ' + L.compH + ' px') : '—';
   const b = getSelected();
@@ -2535,8 +3291,8 @@ function syncInspector() {
   el.propBadge.textContent = pad2(idx + 1);
   el.propBadge.style.background = b.color;
   el.propBadge.style.color = readableOn(b.color);
-  el.propTitle.textContent = '局部放大 ' + pad2(idx + 1);
-  el.propSub.textContent = '中心 ' + Math.round(b.x + b.w / 2) + ', ' + Math.round(b.y + b.h / 2) + ' px';
+  el.propTitle.textContent = t('roi.name', { n: pad2(idx + 1) });
+  el.propSub.textContent = t('roi.center', { x: Math.round(b.x + b.w / 2), y: Math.round(b.y + b.h / 2) });
   el.upBtn.disabled = idx <= 0;
   el.downBtn.disabled = idx >= count - 1;
 
@@ -2578,13 +3334,11 @@ function syncInspector() {
   setVal(el.zoomRange, Math.min(b.zoom, zMax));
   updateRangeFill(el.zoomRange, b.zoom);
   setVal(el.zoomNum, formatZoom(b.zoom));
-  el.panelDims.textContent = '面板 ' + Math.round(b.w * b.zoom) + ' × ' + Math.round(b.h * b.zoom) + ' px';
+  el.panelDims.textContent = t('roi.panelDims', { w: Math.round(b.w * b.zoom), h: Math.round(b.h * b.zoom) });
   el.syncZoomBtn.disabled = count < 2;
   el.fillZoomBtn.disabled = count < 1;
-  el.fillZoomLabel.textContent = state.layout === 'bottom' ? '铺满主图宽度' : '铺满主图高度';
-  el.fillZoomBtn.title = state.layout === 'bottom'
-    ? '自动计算统一倍数，让放大面板恰好铺满主图宽度'
-    : '自动计算统一倍数，让放大面板恰好铺满主图高度';
+  el.fillZoomLabel.textContent = t(state.layout === 'bottom' ? 'roi.fillWidth' : 'roi.fillHeight');
+  el.fillZoomBtn.title = t(state.layout === 'bottom' ? 'roi.fillTitleW' : 'roi.fillTitleH');
   setVal(el.strokeNum, formatHalf(b.stroke), false);
 }
 
@@ -2608,17 +3362,17 @@ function syncLayoutPanel() {
   el.sumMain.textContent = state.imgW + ' × ' + state.imgH + ' px';
   el.sumOut.textContent = L.compW + ' × ' + L.compH + ' px';
   if (!state.boxes.length) {
-    el.sumStatus.textContent = '尚未添加放大区域，当前仅导出主图。';
+    el.sumStatus.textContent = t('sum.empty');
   } else {
     const span = L.axisSpan, max = L.axisMax, diff = span - max, n = state.boxes.length;
-    const base = n + ' 个面板 · 总' + L.axisLabel + ' ' + Math.round(span) + ' px';
+    const axis = t('axis.' + (L.axisKind === 'height' ? 'height' : 'width'));
+    const base = t('sum.base', { n: n, axis: axis, span: Math.round(span) });
     if (Math.abs(diff) <= Math.max(2, max * 0.003)) {
-      el.sumStatus.textContent = base + '，已铺满主图' + L.axisLabel + '。';
+      el.sumStatus.textContent = t('sum.filled', { base: base, axis: axis });
     } else if (diff < 0) {
-      el.sumStatus.textContent = base + '，较主图' + L.axisLabel + '窄 ' + Math.round(-diff) + ' px，可在「区域属性」中提高倍数。';
+      el.sumStatus.textContent = t('sum.narrow', { base: base, axis: axis, diff: Math.round(-diff) });
     } else {
-      const grew = L.axisLabel === '高度' ? '扩高' : '扩宽';
-      el.sumStatus.textContent = base + '，超出主图' + L.axisLabel + ' ' + Math.round(diff) + ' px，合成画布已自动' + grew + '。';
+      el.sumStatus.textContent = t(L.axisKind === 'height' ? 'sum.overflowH' : 'sum.overflowW', { base: base, diff: Math.round(diff) });
     }
   }
   const g = state.group;
@@ -2626,7 +3380,7 @@ function syncLayoutPanel() {
     const multi = g.members.length > 1;
     el.sumGroup.hidden = !multi;
     if (multi) {
-      el.sumGroup.textContent = '同组 ' + g.members.length + ' 张共用此版面：切换图片时，提取框、线宽、字号与留白会按各自分辨率等比映射。';
+      el.sumGroup.textContent = t('sum.group', { n: g.members.length });
     }
   }
 }
@@ -2634,7 +3388,7 @@ function syncLayoutPanel() {
 function updateChrome() {
   renderGroupList();
   syncGroupChrome();
-  el.docName.textContent = state.imgName || '未命名';
+  el.docName.textContent = state.imgName || t('common.untitled');
   el.docName.title = state.imgName || '';
   el.docDims.textContent = state.imgW + ' × ' + state.imgH + ' px';
   el.statusMain.textContent = state.imgW + ' × ' + state.imgH + ' px';
@@ -2642,9 +3396,9 @@ function updateChrome() {
   el.statusOut.textContent = L ? (L.compW + ' × ' + L.compH + ' px') : '—';
   el.statusCount.textContent = String(state.boxes.length);
   let hint;
-  if (!state.boxes.length) hint = '在主图上单击或拖拽，创建第一个放大区域';
-  else if (state.selectedId) hint = '拖动方框移动 · 拖动控制点缩放 · Delete 删除';
-  else hint = '点击方框或下方放大面板进行编辑；在空白处单击或拖拽可新建区域';
+  if (!state.boxes.length) hint = t('hint.empty');
+  else if (state.selectedId) hint = t('hint.selected');
+  else hint = t('hint.idle');
   if (el.vpHint.textContent !== hint) el.vpHint.textContent = hint;
 }
 
@@ -2828,7 +3582,7 @@ function deleteBox(id) {
   state.hover = null;
   record('delete');
   renderAll();
-  toast('已删除该放大区域，可按 Ctrl+Z 撤销');
+  toast(t('toast.deleted'));
 }
 
 function duplicateSelected() {
@@ -2909,7 +3663,7 @@ function syncZoomToAll() {
   state.newZoom = b.zoom;
   record('zoom-all');
   renderAll();
-  toast('已将 ' + formatZoom(b.zoom) + '× 同步至全部 ' + n + ' 个区域');
+  toast(t('toast.synced', { z: formatZoom(b.zoom), n: n }));
 }
 
 function computeFillZoom() {
@@ -2929,15 +3683,15 @@ function computeFillZoom() {
 function fillZoom() {
   const res = computeFillZoom();
   if (!res) {
-    toast('当前间距过大或方框过宽，无法在 1× 以上铺满，请先减小间距或区域尺寸', 'warn');
+    toast(t('toast.fillImpossible'), 'warn');
     return;
   }
   for (const b of state.boxes) b.zoom = res.zoom;
   state.newZoom = res.zoom;
   record('zoom-fill');
   renderAll();
-  if (res.filled) toast('已统一放大至 ' + formatZoom(res.zoom) + '×，面板已铺满主图' + (state.layout === 'bottom' ? '宽度' : '高度'));
-  else toast('已统一放大至最大倍数 ' + ZOOM_MAX + '×，面板仍未完全铺满', 'warn');
+  if (res.filled) toast(t(state.layout === 'bottom' ? 'toast.fillDoneW' : 'toast.fillDoneH', { z: formatZoom(res.zoom) }));
+  else toast(t('toast.fillMax', { max: ZOOM_MAX }), 'warn');
 }
 
 function applySetting(key, raw) {
@@ -2975,7 +3729,7 @@ function resetLayoutDefaults() {
   state.labelSize = d.labelSize;
   state.labelStyle = d.labelStyle;
   renderAll();
-  toast('已恢复当前图片的默认留白、间距与编号字号');
+  toast(t('toast.resetLayout'));
 }
 
 /* --------------------------------------------------------------------- */
@@ -3451,7 +4205,7 @@ function exportStats() {
       const area = job.outW * job.outH;
       totalArea += area;
       if (job.outW > MAX_EXPORT_SIDE || job.outH > MAX_EXPORT_SIDE || area > MAX_EXPORT_AREA) {
-        if (!error) error = '「' + m.name + '」输出尺寸 ' + job.outW + ' × ' + job.outH + ' px 超出浏览器安全范围，请降低导出倍率、缩小留白或减少面板。';
+        if (!error) error = t('err.batchItem', { name: m.name, w: job.outW, h: job.outH });
       }
       if (i === 0) { firstW = job.outW; firstH = job.outH; }
       else if (job.outW !== firstW || job.outH !== firstH) sameOut = false;
@@ -3459,7 +4213,7 @@ function exportStats() {
       if (job.outH > maxH) maxH = job.outH;
     }
     if (!error && totalArea > 220e6) {
-      error = '同组 ' + g.members.length + ' 张按当前倍率合计约 ' + (totalArea / 1e8).toFixed(1) + ' 亿像素，打包文件过大，请降低导出倍率后重试。';
+      error = t('err.batchTotal', { n: g.members.length, yi: (totalArea / 1e8).toFixed(1), mp: Math.round(totalArea / 1e6) });
     }
   } else {
     const job = makeActiveJob(scale);
@@ -3467,7 +4221,7 @@ function exportStats() {
     maxW = firstW = job.outW; maxH = firstH = job.outH;
     totalArea = job.outW * job.outH;
     if (job.outW > MAX_EXPORT_SIDE || job.outH > MAX_EXPORT_SIDE || totalArea > MAX_EXPORT_AREA) {
-      error = '输出尺寸 ' + job.outW + ' × ' + job.outH + ' px 超出浏览器安全范围，请降低导出倍率、缩小留白或减少面板。';
+      error = t('err.single', { w: job.outW, h: job.outH });
     }
   }
   return {
@@ -3519,7 +4273,7 @@ function syncExportModal() {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     el.expScopeCount.textContent = String(nMembers);
-    el.expScopeHint.textContent = '当前预览：' + active.name;
+    el.expScopeHint.textContent = t('exp.scopeHint', { name: active.name });
   }
 
   el.expScaleSeg.querySelectorAll('button').forEach((b) => {
@@ -3529,23 +4283,28 @@ function syncExportModal() {
     b.classList.toggle('active', b.dataset.format === fmt);
   });
   el.expScaleSize.textContent = isBatch
-    ? (stats.sameOut ? (stats.outW + ' × ' + stats.outH) : ('最大 ' + stats.maxW + ' × ' + stats.maxH))
+    ? (stats.sameOut ? (stats.outW + ' × ' + stats.outH) : t('exp.maxDims', { w: stats.maxW, h: stats.maxH }))
     : (stats.outW + ' × ' + stats.outH);
   el.expPanelCount.textContent = isBatch
-    ? ('预览：' + active.name)
-    : (state.boxes.length ? (state.boxes.length + ' 个放大面板') : '仅主图');
+    ? t('exp.previewOf', { name: active.name })
+    : (state.boxes.length ? t(state.boxes.length === 1 ? 'exp.panelOne' : 'exp.panelMany', { n: state.boxes.length }) : t('exp.mainOnly'));
   el.expDims.textContent = isBatch
-    ? ('共 ' + nMembers + ' 张 · ' + (stats.sameOut ? ('每张 ' + stats.outW + ' × ' + stats.outH + ' px') : ('最大 ' + stats.maxW + ' × ' + stats.maxH + ' px')))
+    ? (stats.sameOut ? t('exp.batchDimsSame', { n: nMembers, w: stats.outW, h: stats.outH }) : t('exp.batchDimsMax', { n: nMembers, w: stats.maxW, h: stats.maxH }))
     : (stats.outW + ' × ' + stats.outH + ' px');
-  const bgDesc = fmt === 'jpg' ? '白底 JPG' : (state.bg === 'transparent' ? '透明背景' : '白底 PNG');
-  el.expPrint.textContent = '按 ' + dpi + ' DPI 打印约 ' + stats.printW.toFixed(1) + ' × ' + stats.printH.toFixed(1) + ' cm' + (isBatch ? ' / 张' : '') + ' · ' + bgDesc;
+  const bgDesc = fmt === 'jpg' ? t('exp.bgJpg') : (state.bg === 'transparent' ? t('exp.bgTransparent') : t('exp.bgPng'));
+  el.expPrint.textContent = t('exp.print', {
+    dpi: dpi, w: stats.printW.toFixed(1), h: stats.printH.toFixed(1),
+    per: isBatch ? t('exp.perEach') : '', bg: bgDesc
+  });
 
-  el.exportTitle.textContent = isBatch ? '批量导出论文配图' : '导出论文配图';
+  el.exportTitle.textContent = isBatch ? t('exp.titleBatch') : t('exp.titleSingle');
   el.exportSubtitle.textContent = isBatch
-    ? ('同组 ' + nMembers + ' 张图片共用同一套提取框与版面，将逐张按各自分辨率合成后打包为 ZIP 下载。')
-    : '主图、方框与放大面板将合成一张图片，所见即所得。';
-  el.expNameLabel.textContent = isBatch ? '压缩包名称' : '文件名';
-  el.expNameHint.textContent = isBatch ? 'ZIP 内按「原文件名_局部放大」命名' : '保存时自动追加扩展名';
+    ? t('exp.subtitleBatch', { n: nMembers })
+    : t('exp.subtitleSingle');
+  el.expNameLabel.textContent = isBatch ? t('exp.nameLabelBatch') : t('exp.nameLabelSingle');
+  el.expNameHint.textContent = isBatch
+    ? t('exp.nameHintBatch', { suffix: t('export.suffix') })
+    : t('exp.nameHintSingle');
   setVal(el.exportFilename, isBatch ? state.export.batchName : state.export.filename);
   setVal(el.exportDpi, String(dpi));
 
@@ -3556,21 +4315,21 @@ function syncExportModal() {
   });
 
   const notes = [];
-  if (isBatch) notes.push('同组 ' + nMembers + ' 张逐张合成，提取框与版面完全一致，ZIP 内按各自原文件名保存。');
-  if (state.export.scale > 1) notes.push(state.export.scale + '× 导出会对整张合成图整体重采样，主图细节仍由原图分辨率决定。');
-  else if (!state.boxes.length) notes.push('1× 按原图像素直接导出；尚未添加放大区域，仅保留主图与画布留白。');
-  else notes.push('1× 按原图像素直接导出，放大面板由源图局部放大。');
-  if (fmt === 'png') notes.push(state.bg === 'transparent' ? '透明背景 PNG，适合直接插入论文排版；已写入 pHYs 分辨率信息。' : '无损 PNG，已写入 pHYs 分辨率信息。');
-  else notes.push('JPG 不支持透明背景，已固定使用白底，并写入 JFIF 密度信息（质量 95）。');
-  el.expNote.textContent = notes.join('');
+  if (isBatch) notes.push(t('exp.noteBatch', { n: nMembers }));
+  if (state.export.scale > 1) notes.push(t('exp.noteScale', { s: state.export.scale }));
+  else if (!state.boxes.length) notes.push(t('exp.note1xEmpty'));
+  else notes.push(t('exp.note1x'));
+  if (fmt === 'png') notes.push(state.bg === 'transparent' ? t('exp.notePngTransparent') : t('exp.notePng'));
+  else notes.push(t('exp.noteJpg'));
+  el.expNote.textContent = notes.join(lang === 'zh' ? '' : ' ');
 
   el.expError.hidden = !stats.error;
   if (stats.error) el.expErrorText.textContent = stats.error;
   el.exportConfirm.disabled = !!stats.error || exporting;
   if (!exporting) {
     el.exportConfirmLabel.textContent = isBatch
-      ? ('导出 ' + nMembers + ' 张 · ZIP')
-      : ('导出 ' + (fmt === 'png' ? 'PNG' : 'JPG'));
+      ? t('exp.confirmBatch', { n: nMembers })
+      : t('exp.confirmSingle', { fmt: fmt === 'png' ? 'PNG' : 'JPG' });
   }
 
   renderExportPreview(L);
@@ -3614,7 +4373,7 @@ function setExporting(v) {
       sp.className = 'spinner';
       btn.insertBefore(sp, btn.firstChild);
     }
-    el.exportConfirmLabel.textContent = '正在合成…';
+    el.exportConfirmLabel.textContent = t('exp.compositing');
     btn.disabled = true;
   } else {
     if (sp) sp.remove();
@@ -3673,14 +4432,14 @@ async function exportNow() {
     const canvas = document.createElement('canvas');
     canvas.width = outW; canvas.height = outH;
     const g = canvas.getContext('2d');
-    if (!g) throw new Error('浏览器无法创建导出画布');
+    if (!g) throw new Error(t('err.noCanvas'));
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
     g.setTransform(scale, 0, 0, scale, 0, 0);
     drawComposite(g, L, { forExport: true, bgOverride: bg });
     const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
     const rawBlob = await new Promise((resolve, reject) => {
-      canvas.toBlob((b) => b ? resolve(b) : reject(new Error('图片编码失败，可能超出浏览器内存限制，请尝试降低导出倍率')), mime, fmt === 'jpg' ? 0.95 : undefined);
+      canvas.toBlob((b) => b ? resolve(b) : reject(new Error(t('err.encode'))), mime, fmt === 'jpg' ? 0.95 : undefined);
     });
     let blob = rawBlob;
     try {
@@ -3689,15 +4448,15 @@ async function exportNow() {
       console.warn('DPI metadata patch skipped:', metaErr);
       blob = rawBlob;
     }
-    const base = sanitizeBaseName(el.exportFilename.value) || sanitizeBaseName(state.export.filename) || sanitizeBaseName(state.imgName + '_局部放大') || 'inset_figure';
+    const base = sanitizeBaseName(el.exportFilename.value) || sanitizeBaseName(state.export.filename) || sanitizeBaseName(state.imgName + t('export.suffix')) || 'inset_figure';
     const ext = fmt === 'png' ? '.png' : '.jpg';
     downloadBlob(blob, base + ext);
     ok = true;
     closeExport();
-    toast('已导出 ' + base + ext + ' · ' + outW + ' × ' + outH + ' px · ' + dpi + ' DPI');
+    toast(t('toast.exported', { file: base + ext, w: outW, h: outH, dpi: dpi }));
   } catch (err) {
     console.error(err);
-    toast('导出失败：' + (err && err.message ? err.message : '请降低导出倍率后重试'), 'error', 4200);
+    toast(t('err.exportFailed', { msg: err && err.message ? err.message : t('err.retryLower') }), 'error', 4200);
   } finally {
     setExporting(false);
     if (ok) {
@@ -3725,19 +4484,19 @@ async function exportGroupNow() {
     const used = new Set();
     const files = [];
     for (let i = 0; i < N; i++) {
-      el.exportConfirmLabel.textContent = '正在合成 ' + (i + 1) + ' / ' + N + '…';
+      el.exportConfirmLabel.textContent = t('exp.compositingN', { i: i + 1, n: N });
       await new Promise((r) => setTimeout(r, 32));
       const job = jobs[i];
       const canvas = document.createElement('canvas');
       canvas.width = job.outW; canvas.height = job.outH;
       const g = canvas.getContext('2d');
-      if (!g) throw new Error('浏览器无法创建导出画布');
+      if (!g) throw new Error(t('err.noCanvas'));
       g.imageSmoothingEnabled = true;
       g.imageSmoothingQuality = 'high';
       g.setTransform(scale, 0, 0, scale, 0, 0);
       drawComposite(g, job.L, { forExport: true, bgOverride: bg, view: job.view });
       const rawBlob = await new Promise((resolve, reject) => {
-        canvas.toBlob((b) => b ? resolve(b) : reject(new Error('「' + job.member.name + '」编码失败，可能超出浏览器内存限制，请降低导出倍率')), mime, fmt === 'jpg' ? 0.95 : undefined);
+        canvas.toBlob((b) => b ? resolve(b) : reject(new Error(t('err.encodeItem', { name: job.member.name }))), mime, fmt === 'jpg' ? 0.95 : undefined);
       });
       canvas.width = 0; canvas.height = 0;
       let blob = rawBlob;
@@ -3748,7 +4507,7 @@ async function exportGroupNow() {
         blob = rawBlob;
       }
       const buf = new Uint8Array(await blob.arrayBuffer());
-      const base = (sanitizeBaseName(job.member.name) || ('image_' + (i + 1))) + '_局部放大';
+      const base = (sanitizeBaseName(job.member.name) || ('image_' + (i + 1))) + t('export.suffix');
       let entry = base + ext;
       let k = 2;
       while (used.has(entry.toLowerCase())) { entry = base + '_' + k + ext; k++; }
@@ -3756,14 +4515,14 @@ async function exportGroupNow() {
       files.push({ name: entry, data: buf });
     }
     const zipBlob = makeZip(files);
-    const zipBase = sanitizeZipBaseName(el.exportFilename.value) || sanitizeZipBaseName(state.export.batchName) || '局部放大组图';
+    const zipBase = sanitizeZipBaseName(el.exportFilename.value) || sanitizeZipBaseName(state.export.batchName) || t('export.zipFallback');
     downloadBlob(zipBlob, zipBase + '.zip');
     ok = true;
     closeExport();
-    toast('已导出同组 ' + N + ' 张配图 · ' + zipBase + '.zip · ' + dpi + ' DPI');
+    toast(t('toast.batchExported', { n: N, zip: zipBase, dpi: dpi }));
   } catch (err) {
     console.error(err);
-    toast('批量导出失败：' + (err && err.message ? err.message : '请降低导出倍率后重试'), 'error', 4200);
+    toast(t('err.batchFailed', { msg: err && err.message ? err.message : t('err.retryLower') }), 'error', 4200);
   } finally {
     setExporting(false);
     if (ok) {
@@ -3779,10 +4538,11 @@ async function exportGroupNow() {
 /* --------------------------------------------------------------------- */
 function buildSwatches() {
   const checkSvg = '<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 7"/></svg>';
-  el.swatches.innerHTML = PALETTE.map((c) =>
-    '<button type="button" class="swatch" data-color="' + c.hex + '" title="' + c.name + ' ' + c.hex + '" aria-label="' + c.name + ' ' + c.hex + '" style="background:' + c.hex + ';color:' + readableOn(c.hex) + '">' + checkSvg + '</button>'
-  ).join('') +
-  '<label class="swatch swatch-custom" title="自定义颜色（系统取色器）"><input type="color" id="colorPicker" value="#d9382c" aria-label="自定义框线颜色"><span class="orb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></label>';
+  el.swatches.innerHTML = PALETTE.map((c) => {
+    const label = escapeHtml(t(c.nameKey) + ' ' + c.hex);
+    return '<button type="button" class="swatch" data-color="' + c.hex + '" title="' + label + '" aria-label="' + label + '" style="background:' + c.hex + ';color:' + readableOn(c.hex) + '">' + checkSvg + '</button>';
+  }).join('') +
+  '<label class="swatch swatch-custom" title="' + escapeHtml(t('swatch.custom')) + '"><input type="color" id="colorPicker" value="#d9382c" aria-label="' + escapeHtml(t('swatch.customAria')) + '"><span class="orb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></label>';
   el.colorPicker = $('colorPicker');
   el.swatchBtns = Array.from(el.swatches.querySelectorAll('.swatch[data-color]'));
 }
@@ -3793,6 +4553,13 @@ function buildSwatches() {
 function bindEvents() {
   /* tabs */
   el.inspTabs.forEach((tab) => tab.addEventListener('click', () => setRightTab(tab.dataset.tab)));
+
+  /* interface language */
+  el.langSeg.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-lang]');
+    if (!btn) return;
+    setLanguage(btn.dataset.lang);
+  });
 
   /* top bar */
   el.importBtn.addEventListener('click', () => el.fileInput.click());
@@ -4078,7 +4845,7 @@ function bindEvents() {
     if (exportOpen) return;
     const files = Array.from(e.dataTransfer.files || []).filter(isImageFile);
     if (files.length) loadGroupFromFiles(files);
-    else toast('未检测到图片文件，请拖入 PNG / JPG / WebP 等图片', 'warn');
+    else toast(t('toast.dropNoImage'), 'warn');
   });
   window.addEventListener('paste', (e) => {
     if (exportOpen || isEditableTarget(e.target)) return;
@@ -4198,9 +4965,13 @@ function setupResizeObserver() {
 
 function init() {
   cacheEls();
+  lang = readInitialLang();
+  applyStaticI18n();
+  applyMetaI18n();
   buildSwatches();
   bindEvents();
   setupResizeObserver();
+  syncLangUI();
   loadSample();
 }
 
